@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+*.log
+
+# Prises de vues : images brutes et profil de navigateur
+/outils/film/prises/

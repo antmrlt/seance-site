@@ -1,0 +1,84 @@
+---
+import { COMMANDES, textes, type Langue } from '../textes'
+
+interface Props {
+  langue: Langue
+}
+const t = textes[Astro.props.langue]
+const systemes = [
+  { cle: 'linux', nom: 'Linux', lignes: COMMANDES.linux, besoin: t.installer.linux },
+  { cle: 'windows', nom: 'Windows', lignes: COMMANDES.windows, besoin: t.installer.windows }
+]
+---
+
+<div class="commande">
+  <div class="barre">
+    <div role="tablist" aria-label={t.installer.systeme}>
+      {
+        systemes.map((s, i) => (
+          <button type="button" role="tab" id={`onglet-${s.cle}`} aria-controls={`panneau-${s.cle}`} aria-selected={i ? 'false' : 'true'} tabindex={i ? -1 : 0} data-systeme={s.cle}>
+            {s.nom}
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="copier" data-copie-de aria-live="polite">{t.copier}</button>
+  </div>
+  {
+    systemes.map((s, i) => (
+      <div role="tabpanel" id={`panneau-${s.cle}`} aria-labelledby={`onglet-${s.cle}`} hidden={i > 0}>
+        <pre><code>{s.lignes.join('\n')}</code></pre>
+        <p>{s.besoin}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .commande {
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--trait-2);
+  }
+  .barre,
+  [role='tablist'] {
+    display: flex;
+    justify-content: space-between;
+  }
+  .barre {
+    padding: 6px 10px 0;
+  }
+  .barre button {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+    color: var(--texte-3);
+  }
+  .barre button:hover,
+  .barre [aria-selected='true'] {
+    color: var(--texte);
+  }
+  .barre .copier {
+    color: var(--ambre);
+    font-weight: 500;
+  }
+  pre {
+    margin: 0;
+    padding: 10px 22px 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  [role='tabpanel'] p {
+    padding: 14px 22px 16px;
+    border-top: 1px solid var(--trait);
+    font-size: 14px;
+    color: var(--texte-3);
+  }
+  @media (max-width: 760px) {
+    pre {
+      font-size: 13px;
+    }
+  }
+</style>

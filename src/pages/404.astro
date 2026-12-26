@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro'
+---
+
+<Page langue="en" page="accueil">
+  <main id="contenu" class="largeur">
+    <h1>Page not found</h1>
+    <p><a href="/">Home</a> · <a href="/docs/">Documentation</a> · <a href="/fr/" lang="fr">En français</a></p>
+  </main>
+</Page>
+
+<style>
+  main {
+    padding-top: 20vh;
+    padding-bottom: 30vh;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(38px, 5vw, 64px);
+  }
+  p {
+    margin-top: 28px;
+  }
+</style>

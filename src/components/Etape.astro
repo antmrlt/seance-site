@@ -1,0 +1,198 @@
+---
+import Tuile from './Tuile.astro'
+
+// Une étape du trajet. Le tracé qui y mène part de la précédente ; une étape sur deux est à droite.
+interface Props {
+  rang: number
+  icone?: string
+  textes: string[]
+  derniere?: boolean
+}
+const { rang, icone, textes, derniere } = Astro.props
+const [nom, role, detail] = derniere ? [textes[0], '', textes[1]] : textes
+
+// Position de la colonne centrale, en pour cent : étapes paires, puis impaires.
+const COLONNES = [61.8, 38.2]
+const BORDS = [11, 89]
+const courbe = (x: number[], a: number, b: number) => `M${x[(rang + 1) % 2]} 0C${x[(rang + 1) % 2]} ${a} ${x[rang % 2]} ${b} ${x[rang % 2]} 100`
+const traces = [
+  { classe: 'large', d: courbe(COLONNES, 62, 38) },
+  { classe: 'etroit', d: courbe(BORDS, 70, 30) }
+]
+---
+
+<li class:list={['etape', rang % 2 ? 'droite' : 'gauche', { derniere }]} data-etape>
+  {
+    rang > 0 &&
+      traces.map((t) => (
+        <div class:list={['trace', t.classe]} aria-hidden="true">
+          {['fond', 'lumiere'].map((c) => (
+            <svg class={c} viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d={t.d} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+            </svg>
+          ))}
+        </div>
+      ))
+  }
+  <div class="icone">{icone ? <Tuile nom={icone} /> : <slot name="icone" />}</div>
+  <div class="texte apparait">
+    <h3>{nom}</h3>
+    {role && <p class="role">{role}</p>}
+    <p class="detail">{detail}</p>
+  </div>
+  {!derniere && <div class="exemple apparait"><slot /></div>}
+</li>
+
+<style>
+  .etape {
+    --doux: cubic-bezier(0.22, 0.8, 0.24, 1);
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: 0 56px;
+    height: 400px;
+  }
+  .gauche {
+    grid-template: 'texte icone exemple' 1fr / minmax(0, 1.8fr) 84px minmax(0, 1fr);
+  }
+  .droite {
+    grid-template: 'exemple icone texte' 1fr / minmax(0, 1fr) 84px minmax(0, 1.8fr);
+  }
+  .icone {
+    grid-area: icone;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.5s 0.55s, transform 0.5s 0.55s var(--doux);
+  }
+  .texte {
+    grid-area: texte;
+    position: relative;
+    max-width: 400px;
+  }
+  .gauche .texte {
+    justify-self: end;
+  }
+  .exemple {
+    grid-area: exemple;
+    position: relative;
+    min-width: 0;
+  }
+  h3 {
+    font-size: clamp(28px, 2.7vw, 34px);
+    line-height: 1.15;
+  }
+  .role {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--texte-3);
+  }
+  .detail {
+    margin-top: 18px;
+    line-height: 1.7;
+    color: var(--texte-courant);
+  }
+
+  /* Le tracé : une ligne grise, et la même en ambre qui se découvre en descendant. */
+  .trace svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fond {
+    color: var(--trait-2);
+  }
+  .lumiere {
+    color: var(--ambre);
+    clip-path: inset(0);
+    transition: clip-path 0.9s linear;
+  }
+  .large {
+    position: absolute;
+    left: 0;
+    top: -200px;
+    width: 100%;
+    height: calc(50% + 200px);
+  }
+  .etroit {
+    display: none;
+  }
+
+  .derniere {
+    height: 620px;
+  }
+  .derniere .icone {
+    width: 280px;
+    margin-left: -98px;
+  }
+  .derniere .texte {
+    max-width: 498px;
+    padding-left: 98px;
+  }
+  .derniere h3 {
+    font-size: clamp(38px, 4.8vw, 60px);
+    line-height: 1.1;
+  }
+  .derniere .detail {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  .apparait {
+    transition: opacity 0.7s 0.6s, transform 0.7s 0.6s var(--doux);
+  }
+
+  /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible. */
+  .attend .lumiere {
+    clip-path: inset(0 0 100% 0);
+  }
+  .attend .icone {
+    opacity: 0.25;
+    transform: scale(0.88);
+  }
+  .attend .apparait {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  @media (max-width: 860px) {
+    .etape,
+    .derniere {
+      grid-template: 'trace' auto 'icone' auto 'texte' auto 'exemple' auto / minmax(0, 1fr);
+      gap: 0;
+      height: auto;
+    }
+    .large {
+      display: none;
+    }
+    .etroit {
+      display: block;
+      grid-area: trace;
+      position: relative;
+      height: 132px;
+      margin: 14px 0;
+    }
+    .droite .icone {
+      justify-self: end;
+    }
+    .gauche .texte {
+      justify-self: start;
+    }
+    .texte,
+    .derniere .texte {
+      max-width: none;
+      padding: 26px 0 28px;
+    }
+    .derniere .icone {
+      width: 240px;
+      margin: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .icone,
+    .apparait,
+    .lumiere {
+      transition: none;
+    }
+  }
+</style>

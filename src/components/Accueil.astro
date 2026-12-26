@@ -1,0 +1,151 @@
+---
+import Page from '../layouts/Page.astro'
+import { COMMANDES, textes, type Langue } from '../textes'
+import Demo from './Demo.astro'
+import Installer from './Installer.astro'
+import Programmes from './Programmes.astro'
+import Trajet from './Trajet.astro'
+
+interface Props {
+  langue: Langue
+}
+const { langue } = Astro.props
+const t = textes[langue]
+---
+
+<Page langue={langue} page="accueil">
+  <main id="contenu">
+    <section class="largeur haut">
+      <h1><span>{t.haut.titre[0]}</span> <span>{t.haut.titre[1]}</span></h1>
+      <p class="promesse">{t.description}</p>
+      <div class="commande">
+        <code>{COMMANDES.linux[0]}</code>
+        <button type="button" data-copie-de aria-live="polite">{t.copier}</button>
+      </div>
+      <p class="avec">{t.haut.avec} <a href="#installer" data-systeme="windows">{t.haut.windows}</a></p>
+    </section>
+    <div class="largeur">
+      <Demo langue={langue} />
+      <Programmes langue={langue} />
+    </div>
+    <Trajet langue={langue} />
+    <section id="questions" class="largeur">
+      <h2 class="invisible">{t.questions.titre}</h2>
+      {t.questions.liste.map(([question, reponse]) => <div class="question"><h3>{question}</h3><p>{reponse}</p></div>)}
+    </section>
+    <section id="installer" class="largeur">
+      <h2>{t.installer.titre}</h2>
+      <Installer langue={langue} />
+    </section>
+  </main>
+</Page>
+
+<style>
+  .haut {
+    padding-top: clamp(64px, 7.5vw, 104px);
+    padding-bottom: clamp(64px, 7vw, 96px);
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.12;
+  }
+  h1 span {
+    display: inline-block;
+  }
+  .promesse {
+    max-width: 35em;
+    margin: 28px auto 0;
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.65;
+    color: var(--texte-2);
+  }
+  .commande {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 940px;
+    margin: 44px auto 0;
+    padding: 10px 10px 10px 24px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--trait-2);
+  }
+  .commande code {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .commande button {
+    flex: none;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background: var(--ambre);
+    color: #1a1206;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .commande button:hover {
+    background: #ffbb5c;
+  }
+  .avec {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--texte-3);
+  }
+  .avec a {
+    color: var(--texte);
+    text-decoration: underline;
+    text-decoration-color: #5c5c64;
+    text-underline-offset: 4px;
+  }
+  .avec a:hover {
+    text-decoration-color: var(--ambre);
+  }
+  #questions {
+    padding-top: clamp(104px, 13vw, 176px);
+  }
+  .question {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 96px;
+    padding: clamp(40px, 4.6vw, 60px) 0;
+    border-top: 1px solid var(--trait);
+  }
+  .question h3 {
+    font-size: clamp(24px, 2.3vw, 30px);
+    line-height: 1.2;
+  }
+  .question p {
+    line-height: 1.75;
+    color: var(--texte-courant);
+  }
+  #installer {
+    max-width: 816px;
+    padding-top: clamp(88px, 10vw, 144px);
+    padding-bottom: clamp(112px, 13vw, 176px);
+  }
+  #installer h2 {
+    margin-bottom: clamp(36px, 4.4vw, 56px);
+    text-align: center;
+  }
+  @media (max-width: 760px) {
+    .commande {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      margin-top: 36px;
+      padding: 20px;
+    }
+    .commande code {
+      font-size: 13px;
+    }
+    .question {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

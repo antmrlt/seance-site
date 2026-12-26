@@ -1,0 +1,293 @@
+.docs {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 0 clamp(48px, 8vw, 112px);
+  padding-block: 48px 128px;
+}
+.docs main {
+  min-width: 0;
+  max-width: 760px;
+}
+.docs h1 {
+  font-size: clamp(36px, 4.4vw, 52px);
+  line-height: 1.12;
+}
+.docs h2 {
+  font-size: clamp(27px, 2.8vw, 34px);
+  line-height: 1.2;
+}
+.docs h3 {
+  margin-top: 44px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+.docs section {
+  padding-top: 88px;
+}
+
+/* ---------- sommaire ---------- */
+.sommaire {
+  font-size: 15px;
+}
+aside.sommaire {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  padding: 32px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e34 transparent;
+}
+.sommaire p {
+  margin: 28px 0 8px;
+  font-weight: 500;
+}
+.sommaire p:first-child {
+  margin-top: 0;
+}
+.sommaire ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sommaire li a {
+  display: block;
+  padding: 6px 0;
+  color: var(--texte-3);
+}
+.sommaire li a:hover {
+  color: var(--texte);
+}
+.sommaire li a[aria-current] {
+  color: var(--ambre);
+}
+
+/* ---------- texte ---------- */
+.docs section > :is(p, ul, ol),
+.docs .chapeau {
+  margin: 20px 0 0;
+  line-height: 1.75;
+  color: var(--texte-courant);
+}
+.docs .chapeau {
+  font-size: 19px;
+  color: var(--texte-2);
+}
+.docs section > .groupe {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--texte-3);
+}
+.docs section > h3 + p {
+  margin-top: 12px;
+}
+.docs section > :is(ul, ol) {
+  padding-left: 22px;
+}
+.docs section li {
+  margin-top: 8px;
+  padding-left: 6px;
+}
+.docs section li::marker {
+  color: #6e6e76;
+}
+.docs section :is(strong, b) {
+  font-weight: 500;
+  color: var(--texte);
+}
+.docs section a {
+  color: var(--texte);
+  text-decoration: underline;
+  text-decoration-color: #5c5c64;
+  text-underline-offset: 4px;
+}
+.docs section a:hover {
+  text-decoration-color: var(--ambre);
+}
+.docs section code {
+  font-size: 0.86em;
+}
+.docs section :is(p, li, td) code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #1a1a1d;
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+.docs blockquote {
+  margin: 20px 0 0;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: #151517;
+  line-height: 1.75;
+  color: #d8d8da;
+}
+
+/* ---------- commandes ---------- */
+.docs pre {
+  flex: 1;
+  margin: 20px 0 0;
+  padding: 20px 22px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.docs .commande {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px #26262b;
+}
+.docs .commande pre {
+  margin: 0;
+  padding: 14px 10px 14px 16px;
+}
+.docs .commande button {
+  flex: none;
+  min-width: 84px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--ambre);
+  font-size: 14px;
+  font-weight: 500;
+}
+.docs .commande button:hover {
+  background: #1c1c20;
+}
+
+/* ---------- tableaux ---------- */
+.docs table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texte-courant);
+}
+.docs :is(th, td) {
+  padding: 14px 20px 14px 0;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  vertical-align: top;
+}
+.docs th {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte-3);
+}
+.docs th:first-child {
+  width: 36%;
+}
+.docs .colonnes-3 th:last-child {
+  width: 24%;
+}
+.docs td:first-child {
+  color: var(--texte);
+}
+
+@media (max-width: 760px) {
+  .docs {
+    display: block;
+    padding-block: 0 88px;
+  }
+  .docs h1 {
+    margin-top: 40px;
+  }
+  .docs section {
+    padding-top: 72px;
+    scroll-margin-top: 36px;
+  }
+
+  details.sommaire {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    margin: 0 -20px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--trait);
+    background: var(--fond);
+  }
+  .sommaire summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .sommaire summary::-webkit-details-marker {
+    display: none;
+  }
+  .sommaire summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: solid var(--texte-3);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg) translate(-3px, -3px);
+  }
+  .sommaire[open] summary::after {
+    transform: rotate(225deg);
+  }
+  details.sommaire nav {
+    max-height: 65vh;
+    padding: 8px 0 24px;
+    overflow-y: auto;
+  }
+  details.sommaire li a {
+    padding: 11px 0;
+  }
+
+  .docs .commande {
+    flex-direction: column;
+    gap: 0;
+  }
+  .docs .commande pre {
+    align-self: stretch;
+    padding: 14px;
+    font-size: 14px;
+  }
+  .docs .commande button {
+    align-self: flex-end;
+  }
+
+  /* Un tableau devient une liste : une entrée par ligne. */
+  .docs thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .docs :is(table, tbody, tr, td) {
+    display: block;
+    width: auto;
+  }
+  .docs tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--trait);
+  }
+  .docs td {
+    padding: 0;
+    border: 0;
+  }
+  .docs td + td {
+    margin-top: 6px;
+  }
+  .docs .colonnes-3 td:last-child::before {
+    content: attr(data-colonne) ': ';
+    color: var(--texte-3);
+  }
+  :lang(fr) .colonnes-3 td:last-child::before {
+    content: attr(data-colonne) '\a0: ';
+  }
+}

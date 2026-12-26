@@ -1,0 +1,20 @@
+---
+import type { Groupe } from '../donnees/docs'
+
+interface Props {
+  nom: string
+  groupes: Groupe[]
+}
+const { nom, groupes } = Astro.props
+---
+
+<nav aria-label={nom}>
+  {
+    groupes.map((g) => (
+      <>
+        <p>{g.nom}</p>
+        <ul>{g.sections.map((s) => <li><a href={`#${s.ancre}`}>{s.titre}</a></li>)}</ul>
+      </>
+    ))
+  }
+</nav>

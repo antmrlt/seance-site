@@ -1,0 +1,42 @@
+---
+import { lireDocs } from '../donnees/docs'
+import Page from '../layouts/Page.astro'
+import '../styles/docs.css'
+import { textes, type Langue } from '../textes'
+import Sommaire from './Sommaire.astro'
+
+interface Props {
+  langue: Langue
+}
+const { langue } = Astro.props
+const t = textes[langue].docs
+const groupes = await lireDocs(langue)
+---
+
+<Page langue={langue} page="docs">
+  <div class="largeur docs">
+    <aside class="sommaire ordinateur"><Sommaire nom={t.sommaire} groupes={groupes} /></aside>
+    <details class="sommaire telephone">
+      <summary><span data-ici>{t.sommaire}</span></summary>
+      <Sommaire nom={t.sommaire} groupes={groupes} />
+    </details>
+    <main id="contenu">
+      <h1>{t.titre}</h1>
+      <p class="chapeau">{t.intro}</p>
+      {
+        groupes.map((g) =>
+          g.sections.map((s, i) => (
+            <section id={s.ancre}>
+              {i === 0 && <p class="groupe">{g.nom}</p>}
+              <h2>{s.titre}</h2>
+              <Fragment set:html={s.html} />
+            </section>
+          ))
+        )
+      }
+    </main>
+  </div>
+  <script>
+    import '../scripts/docs'
+  </script>
+</Page>

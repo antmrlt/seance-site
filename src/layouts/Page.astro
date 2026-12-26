@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/inter-tight/wght.css'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/jetbrains-mono/wght.css'
+import '../styles/base.css'
+import Symbole from '../components/Symbole.astro'
+import { adresse, DEPOT, textes, type Langue } from '../textes'
+
+interface Props {
+  langue: Langue
+  page: 'accueil' | 'docs'
+}
+const { langue, page } = Astro.props
+const t = textes[langue]
+const autre: Langue = langue === 'fr' ? 'en' : 'fr'
+const accueil = adresse(langue, 'accueil')
+const docs = adresse(langue, 'docs')
+const titre = page === 'docs' ? t.docs.page : t.titre
+const complete = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).href : chemin)
+const description = page === 'docs' ? t.docs.intro : t.description
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href={complete(adresse('en', page))} />
+    <link rel="alternate" hreflang="fr" href={complete(adresse('fr', page))} />
+    <link rel="alternate" hreflang="x-default" href={complete(adresse('en', page))} />
+    {Astro.site && <link rel="canonical" href={complete(adresse(langue, page))} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={complete('/partage.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body data-copier={t.copier} data-copie={t.copie} data-echec={t.echec}>
+    <a class="evitement" href="#contenu">{t.menu.contenu}</a>
+    <header class="largeur entete">
+      <a class="marque" href={accueil} aria-label={t.menu.accueil}><Symbole taille={26} />séance</a>
+      <nav aria-label={t.menu.aria}>
+        <a class="ordinateur" href={page === 'docs' ? '#security' : `${accueil}#questions`}>{t.menu.securite}</a>
+        <a href={docs} aria-current={page === 'docs' ? 'page' : undefined}>{t.menu.docs}</a>
+        <a class="ordinateur" href={DEPOT}>GitHub</a>
+        <a href={adresse(autre, page)} lang={autre} hreflang={autre} aria-label={t.menu.autre} data-langue>{autre.toUpperCase()}</a>
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      <div class="largeur">
+        <p>{t.pied[0]}<br />{t.pied[1]}</p>
+        <div><a href={docs}>{t.menu.docs}</a><a href={DEPOT}>GitHub</a></div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/page'
+    </script>
+  </body>
+</html>

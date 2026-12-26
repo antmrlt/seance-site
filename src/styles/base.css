@@ -1,0 +1,163 @@
+/* Les couleurs et les polices de l'application Séance. */
+:root {
+  --fond: #0b0b0c;
+  --surface: #121214;
+  --trait: #232327;
+  --trait-2: #2a2a2f;
+  --texte: #f2f2f0;
+  --texte-courant: #c4c4c8;
+  --texte-2: #b4b4b8;
+  --texte-3: #9a9aa0;
+  --ambre: #f0a640;
+  --police: 'Inter Variable', system-ui, sans-serif;
+  --police-titre: 'Inter Tight Variable', var(--police);
+  --police-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--fond);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--texte);
+  font: 400 17px/1.6 var(--police);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.15;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--texte-2);
+  text-decoration: none;
+}
+a:hover,
+a[aria-current='page'] {
+  color: var(--texte);
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+code,
+pre {
+  font-family: var(--police-code);
+  font-variant-ligatures: none;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--ambre);
+  outline-offset: 3px;
+}
+
+.largeur {
+  position: relative;
+  max-width: 1216px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+.telephone {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ordinateur {
+    display: none !important;
+  }
+  .telephone {
+    display: block;
+  }
+}
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.evitement {
+  position: absolute;
+  z-index: 5;
+  top: -80px;
+  left: 20px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--ambre);
+  color: #1a1206;
+}
+.evitement:focus {
+  top: 12px;
+  color: #1a1206;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 16px;
+}
+.entete a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.entete nav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+.entete .marque {
+  gap: 10px;
+  color: var(--texte);
+  font: 600 20px var(--police-titre);
+  letter-spacing: -0.03em;
+}
+
+footer {
+  border-top: 1px solid var(--trait);
+  font-size: 14px;
+  color: var(--texte-3);
+}
+footer .largeur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 28px;
+}
+footer .largeur div {
+  display: flex;
+  gap: 24px;
+}
+footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}

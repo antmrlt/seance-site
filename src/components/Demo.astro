@@ -1,0 +1,157 @@
+---
+import affiche from '../assets/demo/demo.jpg'
+import film from '../assets/demo/demo.mp4'
+import afficheTel from '../assets/demo/demo-tel.jpg'
+import filmTel from '../assets/demo/demo-tel.mp4'
+import reperes from '../donnees/demo.json'
+import { textes, type Langue } from '../textes'
+
+// Une vraie prise continue de l'application. La caméra et les chapitres suivent le temps de la vidéo (src/scripts/demo.ts).
+interface Props {
+  langue: Langue
+}
+const t = textes[Astro.props.langue].demo
+const ecrans = [
+  { classe: 'ordinateur', film, affiche, largeur: 1440, hauteur: 900, reperes: reperes.ordinateur },
+  { classe: 'telephone', film: filmTel, affiche: afficheTel, largeur: 390, hauteur: 760, reperes: reperes.telephone }
+]
+---
+
+<div class="demo" role="group" aria-label={t.aria} data-pause={t.pause} data-lecture={t.lecture}>
+  {
+    ecrans.map((e) => (
+      <div class:list={['ecran', e.classe]} data-reperes={JSON.stringify(e.reperes)} style={`aspect-ratio:${e.largeur}/${e.hauteur}`}>
+        <video src={e.film} poster={e.affiche.src} width={e.largeur} height={e.hauteur} aria-label={t.aria} muted loop playsinline preload="none" />
+      </div>
+    ))
+  }
+  <div class="chapitres">
+    {
+      t.chapitres.map(([nom], i) => (
+        <button type="button" aria-current={i ? undefined : 'true'}>
+          <span class="fil"><span /></span>
+          <span class="nom">{nom}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="legende">
+    <p>{t.chapitres.map(([nom, phrase], i) => <span hidden={i > 0}><b>{nom}.</b> {phrase}</span>)}</p>
+    <button type="button" data-lire>{t.pause}</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/demo'
+</script>
+
+<style>
+  .ecran {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--fond);
+    box-shadow: 0 0 0 1px #26262b, 0 40px 120px rgb(0 0 0 / 0.6);
+  }
+  video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 0 0;
+    transition: transform 1.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+    will-change: transform;
+  }
+  .chapitres {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .chapitres button {
+    min-height: 44px;
+    padding: 12px 0;
+    text-align: left;
+    font-size: 15px;
+    color: var(--texte-3);
+  }
+  .chapitres button:hover,
+  .chapitres [aria-current] {
+    color: var(--texte);
+  }
+  .fil {
+    display: block;
+    height: 2px;
+    margin-bottom: 12px;
+    border-radius: 1px;
+    background: var(--trait-2);
+    overflow: hidden;
+  }
+  .fil span {
+    display: block;
+    height: 2px;
+    background: var(--ambre);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .legende {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 56px;
+    margin-top: 12px;
+    color: var(--texte-2);
+  }
+  .legende b {
+    font-weight: 500;
+    color: var(--texte);
+  }
+  .legende button {
+    flex: none;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: #1c1c20;
+    font-size: 15px;
+  }
+  .legende button:hover {
+    background: #26262b;
+  }
+  @media (max-width: 760px) {
+    .ecran {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .chapitres {
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .chapitres button {
+      position: relative;
+      padding: 21px 0;
+    }
+    .fil {
+      margin: 0;
+    }
+    .nom {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .legende {
+      align-items: flex-start;
+      min-height: 88px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    video {
+      transition: none;
+    }
+  }
+</style>
