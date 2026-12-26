@@ -11,5 +11,8 @@ export const COMMANDES = {
   windows: ['git clone https://github.com/antmrlt/seance.git', 'seance\\installation\\installer.cmd']
 }
 
-/** L'anglais est à la racine, le français sous /fr/. */
-export const adresse = (langue: Langue, page: 'accueil' | 'docs') => `/${langue === 'fr' ? 'fr/' : ''}${page === 'docs' ? 'docs/' : ''}`
+/** Le dossier où le site est posé : « / », ou « /seance-site/ » sur GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+
+/** L'anglais est à la racine, le français sous fr/. */
+export const adresse = (langue: Langue, page: 'accueil' | 'docs') => `${BASE}${langue === 'fr' ? 'fr/' : ''}${page === 'docs' ? 'docs/' : ''}`

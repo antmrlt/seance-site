@@ -16,7 +16,11 @@ Le site s'ouvre sur <http://localhost:4321>. Il faut Node 22.22 ou plus récent.
 | `npm run preview` | Sert `dist/` en local |
 | `npm test` | Construit, puis vérifie les liens, les ancres et que les deux langues ont les mêmes sections |
 
-Quand l'adresse du site sera connue : `SITE=https://… npm run build`. Elle sert aux liens entre langues et à l'image de partage.
+## Mettre en ligne
+
+Le site est prévu pour GitHub Pages. Dans les réglages du dépôt, **Pages**, choisis la source **GitHub Actions**, puis lance le workflow « Pages » une première fois. Ensuite, chaque envoi sur `main` met le site à jour. Tant que Pages n'est pas activé, le workflow ne fait rien.
+
+Ailleurs : `SITE=https://adresse.du.site/ npm run build`, puis copie `dist/`. L'adresse sert aux liens entre langues et à l'image de partage.
 
 ## Modifier
 

@@ -1,10 +1,13 @@
 import { satteri } from '@astrojs/markdown-satteri'
 import { defineConfig } from 'astro/config'
 
-// L'adresse du site n'est pas encore choisie. Une fois connue : SITE=https://… npm run build.
-// Elle sert aux liens entre langues et à l'image de partage.
+// SITE est l'adresse complète du site, sous-dossier compris. GitHub Pages la donne (.github/workflows/pages.yml).
+// Sans elle, le site se construit pour la racine d'un domaine.
+const adresse = process.env.SITE ? new URL(process.env.SITE) : null
+
 export default defineConfig({
-  site: process.env.SITE || undefined,
+  site: adresse?.origin,
+  base: adresse?.pathname,
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   // La ponctuation est réglée dans src/donnees/docs.ts : la version automatique abîmerait les options « --exemple ».

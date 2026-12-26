@@ -1,11 +1,12 @@
 ---
 import Page from '../layouts/Page.astro'
+import { adresse } from '../textes'
 ---
 
 <Page langue="en" page="accueil">
   <main id="contenu" class="largeur">
     <h1>Page not found</h1>
-    <p><a href="/">Home</a> · <a href="/docs/">Documentation</a> · <a href="/fr/" lang="fr">En français</a></p>
+    <p><a href={adresse('en', 'accueil')}>Home</a> · <a href={adresse('en', 'docs')}>Documentation</a> · <a href={adresse('fr', 'accueil')} lang="fr">En français</a></p>
   </main>
 </Page>
 
