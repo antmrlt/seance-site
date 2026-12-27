@@ -28,4 +28,4 @@ seance\installation\installer.cmd -Media D:\Media
 
 ### Sur un PC sans git
 
-Depuis une machine qui a le dépôt et Node 22, `npm run paquet` fabrique un `.exe` et un `.zip` dans `dist`. Lance l'exécutable sur l'autre PC, ou décompresse le zip et double-clique sur `Installer Seance.cmd`.
+Depuis une machine qui a le dépôt et Node 22, `npm install` puis `npm run paquet` fabriquent un `.exe` et un `.zip` dans `dist`. Lance l'exécutable sur l'autre PC, ou décompresse le zip et double-clique sur `Installer Seance.cmd`.

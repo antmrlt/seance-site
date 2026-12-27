@@ -1,5 +1,5 @@
 ---
-title: "Install on Linux"
+title: "Install on Linux / Docker"
 group: "Get started"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Installer sous Linux"
+title: "Installer sous Linux / Docker"
 group: "Commencer"
 ---
 

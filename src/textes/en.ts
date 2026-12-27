@@ -3,7 +3,7 @@ import type { Textes } from '.'
 export default {
   titre: 'Séance: films and series from a single window',
   description: 'Séance installs qBittorrent, Prowlarr, Radarr and Sonarr, connects them, and runs them all from a single window.',
-  menu: { aria: 'Main', accueil: 'Séance, home', securite: 'Security', docs: 'Documentation', autre: 'Français', contenu: 'Skip to content' },
+  menu: { aria: 'Main', accueil: 'Séance, home', securite: 'Security', docs: 'Documentation', contribuer: 'Contribute', autre: 'Français', contenu: 'Skip to content' },
   copier: 'Copy',
   copie: 'Copied',
   echec: 'Failed',

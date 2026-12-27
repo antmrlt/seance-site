@@ -3,6 +3,14 @@ title: "Découvrir"
 group: "Utiliser"
 ---
 
-Cette page réunit les titres du moment et ceux que tes sources proposent. Tu peux filtrer par type et par genre.
+Cette page réunit les titres dont on parle et tout ce que tes sources proposent. Elle ne montre que ce que tes sources ont vraiment. La première exploration prend du temps : son avancée s'affiche en haut.
 
-La note affichée est celle des spectateurs d'AlloCiné. Séance la récupère peu à peu : la première fois, compte plus d'une heure pour 1 800 titres. En attendant, la carte montre une autre note, ramenée sur 5 et marquée « TMDB » ou « TV ».
+Tu peux filtrer par type et par genre, et régler sur la même ligne la qualité, la langue et le fichier. Avec « VF », seuls les titres disponibles en français restent.
+
+« Tout voir » ouvre une rangée en entier. Tu peux alors trier par les plus connus, les mieux notés ou les plus récents.
+
+### Les notes
+
+La note affichée est celle des spectateurs d'AlloCiné, ou celle de TMDB si tu préfères : le choix est dans [Paramètres](#settings), partie **Affichage**.
+
+Séance récupère les notes d'AlloCiné peu à peu : la première fois, compte plus d'une heure pour 1 800 titres. En attendant, la carte montre une autre note, ramenée sur 5 et marquée « TMDB » ou « TV ».

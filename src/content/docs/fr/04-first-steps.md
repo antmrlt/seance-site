@@ -13,7 +13,7 @@ docker compose exec seance node serveur/compte/secours.js
 
 ### 2. Ajoute une source
 
-Dans la page **Sources**, ajoute au moins une source dont tu as le droit de télécharger le contenu. Séance n'en fournit aucune.
+Dans la page **Sources**, ajoute au moins une source dont tu as le droit de télécharger le contenu. Séance n'en fournit aucune. Le bouton de test du catalogue dit lesquelles répondent, pour les sources publiques. Les autres demandent un compte sur leur site.
 
 ### 3. Demande un film
 

@@ -3,7 +3,7 @@ title: "Get a film on your device"
 group: "Use Séance"
 ---
 
-“Download here” on a film's page, or the download button next to an episode, saves the video to the device you're using.
+“Download here” on a film's page, or the download button next to an episode, saves the video to the device you're using. To choose the folder, right-click it and pick “Save link as…”.
 
 ### Automatic saving
 
@@ -14,4 +14,4 @@ With Docker and without Jellyfin, whatever you request from a computer is saved 
 - On the second file, your browser may ask you to allow multiple downloads.
 - A blocked or interrupted transfer isn't retried: use “Download here”.
 
-The setting “Save to this device as soon as it's ready” is in **Settings**. It starts off on phones and tablets.
+The setting “Save to this device as soon as it's ready” is in **Settings**, under **Downloads**. It starts off on phones and tablets, and everywhere if Jellyfin is installed.

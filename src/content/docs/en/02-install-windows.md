@@ -28,4 +28,4 @@ seance\installation\installer.cmd -Media D:\Media
 
 ### On a PC without git
 
-From a machine that has the repository and Node 22, `npm run paquet` builds an `.exe` and a `.zip` in `dist`. Run the executable on the other PC, or unzip the archive and double-click `Installer Seance.cmd`.
+From a machine that has the repository and Node 22, `npm install` then `npm run paquet` build an `.exe` and a `.zip` in `dist`. Run the executable on the other PC, or unzip the archive and double-click `Installer Seance.cmd`.

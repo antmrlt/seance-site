@@ -24,6 +24,8 @@ Toutes sont facultatives. Après un changement, lance `docker compose up -d`.
 | `SEANCE_ACCES_RESEAU` | `1` active l'accès des autres appareils | vide |
 | `SEANCE_ECOUTE_RESEAU` | `0.0.0.0` ouvre le port des autres appareils au réseau | `127.0.0.1` |
 | `SEANCE_PORT_TELEPHONE` | Port des autres appareils | `7911` |
+| `SEANCE_SOURCES` | Adresses supplémentaires admises sur le port de Séance, séparées par une virgule | vide |
+| `SEANCE_IPV6` | `false` si le noyau du serveur n'a pas l'IPv6 | `true` |
 | `WIREGUARD_PRIVATE_KEY` | Clé WireGuard de Proton | vide |
 | `SERVER_COUNTRIES` | Pays du serveur VPN | `Netherlands` |
 

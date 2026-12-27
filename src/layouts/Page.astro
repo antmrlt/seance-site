@@ -55,7 +55,7 @@ const description = page === 'docs' ? t.docs.intro : t.description
     <footer>
       <div class="largeur">
         <p>{t.pied[0]}<br />{t.pied[1]}</p>
-        <div><a href={docs}>{t.menu.docs}</a><a href={DEPOT}>GitHub</a></div>
+        <div><a href={docs}>{t.menu.docs}</a><a href={`${docs}#contribute`}>{t.menu.contribuer}</a><a href={DEPOT}>GitHub</a></div>
       </div>
     </footer>
     <script>

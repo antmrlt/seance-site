@@ -1,7 +1,7 @@
 export default {
   titre: 'Séance : films et séries, d’une seule fenêtre',
   description: 'Séance installe qBittorrent, Prowlarr, Radarr et Sonarr, les relie entre eux et les pilote depuis une seule fenêtre.',
-  menu: { aria: 'Principale', accueil: 'Séance, accueil', securite: 'Sécurité', docs: 'Documentation', autre: 'English', contenu: 'Aller au contenu' },
+  menu: { aria: 'Principale', accueil: 'Séance, accueil', securite: 'Sécurité', docs: 'Documentation', contribuer: 'Contribuer', autre: 'English', contenu: 'Aller au contenu' },
   copier: 'Copier',
   copie: 'Copié',
   echec: 'Échec',

@@ -3,7 +3,7 @@ title: "Phone and other PCs"
 group: "Use Séance"
 ---
 
-On the PC that runs Séance, open **Settings**, then **Network and devices**, and turn on “Network access”. On the other device, open `http://seance.local` and enter the 8-digit code.
+On the PC that runs Séance, open **Settings**, then **Network and devices**, and turn on the “Other devices” switch. On the other device, scan the QR code or open `http://seance.local`, then enter the 8-digit code.
 
 Both devices must be on the same network, and Windows must treat it as “private”. You need an iPhone, Android 12 or later, a Windows PC or a Mac. Otherwise, use the numeric address shown below it.
 

@@ -3,7 +3,7 @@ title: "The Services page"
 group: "Reference"
 ---
 
-In **Settings**, under **Services**, each program shows its status and version. On Windows, you can install, update, start and stop it. With Docker, Docker takes care of that: those buttons aren't there.
+In **Settings**, under **Services**, each program shows its status and version. On Windows, you can install, update, start, restart and stop it. With Docker, Docker takes care of that: those buttons aren't there, nor are the first three rows of the table.
 
 | Setting | What it does |
 |---|---|
@@ -11,4 +11,4 @@ In **Settings**, under **Services**, each program shows its status and version. 
 | With Windows | Séance starts when you log in |
 | Icon near the clock | A click opens Séance. A right-click lets you close everything |
 | Link and repair | Restores the links between the programs |
-| Logins | Shows the passwords Séance created |
+| Logins | Shows the passwords Séance created. Only from the machine it runs on |

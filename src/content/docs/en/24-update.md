@@ -9,4 +9,11 @@ With Docker, in Séance's folder:
 git pull && docker compose pull && docker compose up -d --build
 ```
 
-On Windows, run the installer of a newer version. Your settings are kept. The other programs update from the [Services](#services) page.
+On Windows, from the folder where you cloned the repository:
+
+```powershell
+git -C seance pull
+seance\installation\installer.cmd
+```
+
+Your settings are kept. The other programs update from the [Services](#services) page.

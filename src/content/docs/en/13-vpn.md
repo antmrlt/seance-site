@@ -7,8 +7,6 @@ The VPN is optional: without it, qBittorrent uses your normal connection. With i
 
 You need a paid Proton plan, because [the free plan blocks torrents](https://protonvpn.com/support/p2p-vpn-redirection).
 
-> This was tested with a stand-in for qBittorrent on Windows and an unreachable VPN server on Docker, not yet with a real Proton account. Check your exit address before you rely on it.
-
 ### On Windows
 
 1. Install the Proton VPN app and sign in.

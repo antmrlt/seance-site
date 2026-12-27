@@ -15,7 +15,7 @@ docker compose exec seance node serveur/compte/secours.js
 
 ### 2. Add a source
 
-On the **Sources** page, add at least one source whose content you have the right to download. Séance doesn't provide any.
+On the **Sources** page, add at least one source whose content you have the right to download. Séance doesn't provide any. The catalogue's test button tells you which public sources respond. The others need an account on their site.
 
 ### 3. Ask for a film
 

@@ -3,6 +3,14 @@ title: "Discover"
 group: "Use Séance"
 ---
 
-This page gathers the titles people are talking about and the ones your sources offer. You can filter by type and genre.
+This page gathers the titles people are talking about and everything your sources offer. It only shows what your sources really have. The first exploration takes a while: its progress shows at the top.
 
-The rating shown comes from viewers on AlloCiné, a French film site. Séance collects it little by little: the first time, allow over an hour for 1,800 titles. Until then, the card shows another rating, scaled to 5 and marked “TMDB” or “TV”.
+You can filter by type and genre, and set quality, language and file on the same line. With “French”, only titles available in French remain.
+
+“See all” opens a whole row. You can then sort by best known, top rated or most recent.
+
+### Ratings
+
+The rating shown comes from viewers on AlloCiné, a French film site, or from TMDB if you prefer: choose in [Settings](#settings), under **Display**.
+
+Séance collects AlloCiné ratings little by little: the first time, allow over an hour for 1,800 titles. Until then, the card shows another rating, scaled to 5 and marked “TMDB” or “TV”.

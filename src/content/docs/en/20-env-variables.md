@@ -24,6 +24,8 @@ They are all optional. After a change, run `docker compose up -d`.
 | `SEANCE_ACCES_RESEAU` | `1` turns on access for other devices | empty |
 | `SEANCE_ECOUTE_RESEAU` | `0.0.0.0` opens the other devices' port to the network | `127.0.0.1` |
 | `SEANCE_PORT_TELEPHONE` | Port for other devices | `7911` |
+| `SEANCE_SOURCES` | Extra addresses allowed on Séance's port, separated by commas | empty |
+| `SEANCE_IPV6` | `false` if the server's kernel has no IPv6 | `true` |
 | `WIREGUARD_PRIVATE_KEY` | Proton's WireGuard key | empty |
 | `SERVER_COUNTRIES` | Country of the VPN server | `Netherlands` |
 

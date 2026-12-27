@@ -3,7 +3,7 @@ title: "Téléphone et autres PC"
 group: "Utiliser"
 ---
 
-Sur le PC où tourne Séance, ouvre **Paramètres**, partie **Réseau et appareils**, et active « Accès réseau ». Sur l'autre appareil, ouvre `http://seance.local` et saisis le code à 8 chiffres.
+Sur le PC où tourne Séance, ouvre **Paramètres**, partie **Réseau et appareils**, et active l'interrupteur « Autres appareils ». Avec l'autre appareil, scanne le QR code ou ouvre `http://seance.local`, puis saisis le code à 8 chiffres.
 
 Les deux appareils doivent être sur le même réseau, et Windows doit le classer comme « privé ». Il faut un iPhone, un Android 12 ou plus récent, un PC Windows ou un Mac. Sinon, utilise l'adresse en chiffres affichée en dessous.
 
