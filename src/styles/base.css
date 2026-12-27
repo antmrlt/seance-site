@@ -20,6 +20,13 @@
 *::after {
   box-sizing: border-box;
 }
+/* L'échelle du site : toutes les tailles sont en rem. Sur ordinateur, elle suit la largeur de la fenêtre :
+   80 % à 1536 px (un écran 1080p réglé à 125 %), 92 % à 1920 px, 112 % au plus. */
+@media (min-width: 761px) and (pointer: fine) {
+  html {
+    font-size: clamp(80%, 30% + 0.52vw, 112%);
+  }
+}
 html {
   background: var(--fond);
   -webkit-text-size-adjust: 100%;
@@ -27,7 +34,7 @@ html {
 body {
   margin: 0;
   color: var(--texte);
-  font: 400 17px/1.6 var(--police);
+  font: 400 max(15px, 1.0625rem)/1.6 var(--police);
   overflow-x: clip;
 }
 h1,
@@ -40,7 +47,7 @@ h3 {
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(32px, 4.2vw, 52px);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
   line-height: 1.15;
 }
 p {
@@ -78,9 +85,9 @@ pre {
 
 .largeur {
   position: relative;
-  max-width: 1216px;
+  max-width: 80rem;
   margin: 0 auto;
-  padding-inline: clamp(20px, 4vw, 48px);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 /* Une lueur ambre derrière une section, sur toute la largeur de la fenêtre. */
 .lueur::before {
@@ -112,15 +119,15 @@ pre {
 .evitement {
   position: absolute;
   z-index: 5;
-  top: -80px;
-  left: 20px;
-  padding: 12px 18px;
-  border-radius: 8px;
+  top: -5rem;
+  left: 1.25rem;
+  padding: 0.75rem 1.125rem;
+  border-radius: 0.5rem;
   background: var(--ambre);
   color: #1a1206;
 }
 .evitement:focus {
-  top: 12px;
+  top: 0.75rem;
   color: #1a1206;
 }
 
@@ -128,29 +135,29 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-block: 16px;
+  gap: 1.25rem;
+  padding-block: 1rem;
 }
 .entete a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
 }
 .entete nav {
   display: flex;
-  gap: 28px;
-  font-size: 15px;
+  gap: 1.75rem;
+  font-size: max(13px, 0.9375rem);
 }
 .entete .marque {
-  gap: 10px;
+  gap: 0.625rem;
   color: var(--texte);
-  font: 600 20px var(--police-titre);
+  font: 600 1.25rem var(--police-titre);
   letter-spacing: -0.03em;
 }
 
 footer {
   border-top: 1px solid var(--trait);
-  font-size: 14px;
+  font-size: max(13px, 0.875rem);
   color: var(--texte-3);
 }
 footer .largeur {
@@ -158,15 +165,15 @@ footer .largeur {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 32px;
-  padding-block: 28px;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem;
 }
 footer .largeur div {
   display: flex;
-  gap: 24px;
+  gap: 1.5rem;
 }
 footer a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
 }

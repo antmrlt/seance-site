@@ -49,14 +49,14 @@ const traces = [
     position: relative;
     display: grid;
     align-items: center;
-    gap: 0 56px;
-    height: 400px;
+    gap: 0 3.5rem;
+    height: 25rem;
   }
   .gauche {
-    grid-template: 'texte icone exemple' 1fr / minmax(0, 1.8fr) 84px minmax(0, 1fr);
+    grid-template: 'texte icone exemple' 1fr / minmax(0, 1.8fr) 5.25rem minmax(0, 1fr);
   }
   .droite {
-    grid-template: 'exemple icone texte' 1fr / minmax(0, 1fr) 84px minmax(0, 1.8fr);
+    grid-template: 'exemple icone texte' 1fr / minmax(0, 1fr) 5.25rem minmax(0, 1.8fr);
   }
   .icone {
     grid-area: icone;
@@ -67,7 +67,7 @@ const traces = [
   .texte {
     grid-area: texte;
     position: relative;
-    max-width: 400px;
+    max-width: 25rem;
   }
   .gauche .texte {
     justify-self: end;
@@ -78,16 +78,16 @@ const traces = [
     min-width: 0;
   }
   h3 {
-    font-size: clamp(28px, 2.7vw, 34px);
+    font-size: clamp(1.75rem, 2.7vw, 2.125rem);
     line-height: 1.15;
   }
   .role {
-    margin-top: 10px;
-    font-size: 15px;
+    margin-top: 0.625rem;
+    font-size: max(13px, 0.9375rem);
     color: var(--texte-3);
   }
   .detail {
-    margin-top: 18px;
+    margin-top: 1.125rem;
     line-height: 1.7;
     color: var(--texte-courant);
   }
@@ -108,39 +108,39 @@ const traces = [
   }
   /* Du centre de l'icône précédente au centre de celle-ci, moins une demi-icône et 24 px de vide à chaque bout. */
   .large {
-    --depart: 66px;
-    --arrivee: 66px;
+    --depart: 4.125rem;
+    --arrivee: 4.125rem;
     position: absolute;
     left: 0;
-    top: calc(var(--depart) - 200px);
+    top: calc(var(--depart) - 12.5rem);
     width: 100%;
-    height: calc(50% + 200px - var(--depart) - var(--arrivee));
+    height: calc(50% + 12.5rem - var(--depart) - var(--arrivee));
   }
   .derniere .large {
-    --arrivee: 234px;
+    --arrivee: 14.625rem;
   }
   .etroit {
     display: none;
   }
 
   .derniere {
-    height: 620px;
+    height: 38.75rem;
   }
   .derniere .icone {
-    width: 280px;
-    margin-left: -98px;
+    width: 17.5rem;
+    margin-left: -6.125rem;
   }
   .derniere .texte {
-    max-width: 498px;
-    padding-left: 98px;
+    max-width: 31.125rem;
+    padding-left: 6.125rem;
   }
   .derniere h3 {
-    font-size: clamp(38px, 4.8vw, 60px);
+    font-size: clamp(2.375rem, 4.8vw, 3.75rem);
     line-height: 1.1;
   }
   .derniere .detail {
-    margin-top: 20px;
-    font-size: 18px;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
   }
 
   .apparait {
@@ -156,7 +156,7 @@ const traces = [
   }
   .attend .apparait {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(1rem);
     transition-duration: 0.35s;
     transition-delay: 0s;
   }
@@ -175,8 +175,8 @@ const traces = [
       display: block;
       grid-area: trace;
       position: relative;
-      height: 132px;
-      margin: 28px 0;
+      height: 8.25rem;
+      margin: 1.75rem 0;
     }
     .droite .icone {
       justify-self: end;
@@ -187,10 +187,10 @@ const traces = [
     .texte,
     .derniere .texte {
       max-width: none;
-      padding: 26px 0 28px;
+      padding: 1.625rem 0 1.75rem;
     }
     .derniere .icone {
-      width: 240px;
+      width: 15rem;
       margin: 0;
     }
   }

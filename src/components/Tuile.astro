@@ -16,7 +16,7 @@ if (!logo && !dessin) throw new Error(`Logo introuvable : ${nom}`)
 const cote = nom === 'srt-merger' ? taille : Math.round(taille * 0.66)
 ---
 
-<span class:list={['tuile', { sombre: dessin }]} style={`--taille:${taille}px`}>
+<span class:list={['tuile', { sombre: dessin }]} style={`--taille:${taille / 16}rem;--dessin:${(nom === 'seance' ? 0.6 : nom === 'disque' ? 0.46 : cote / taille).toFixed(2)}`}>
   {nom === 'seance' && <Symbole taille={Math.round(taille * 0.6)} />}
   {
     nom === 'disque' && (
@@ -43,6 +43,10 @@ const cote = nom === 'srt-merger' ? taille : Math.round(taille * 0.66)
   .sombre {
     background: #1c1c20;
     box-shadow: inset 0 0 0 1px #34343a;
+  }
+  .tuile > :global(*) {
+    width: calc(var(--taille) * var(--dessin));
+    height: calc(var(--taille) * var(--dessin));
   }
   img {
     object-fit: contain;

@@ -47,14 +47,14 @@ const t = textes[langue]
 <style>
   .haut {
     --lueur: radial-gradient(ellipse 62% 78% at 50% 0, rgb(240 166 64 / 0.24), rgb(240 166 64 / 0.09) 45%, transparent);
-    --lueur-haut: -80px;
-    --lueur-bas: -320px;
-    padding-top: clamp(64px, 7.5vw, 104px);
-    padding-bottom: clamp(64px, 7vw, 96px);
+    --lueur-haut: -5rem;
+    --lueur-bas: -20rem;
+    padding-top: clamp(5rem, 11vw, 10rem);
+    padding-bottom: clamp(5.5rem, 10vw, 9rem);
     text-align: center;
   }
   h1 {
-    font-size: clamp(38px, 5vw, 64px);
+    font-size: clamp(2.375rem, 5vw, 4rem);
     line-height: 1.12;
   }
   h1 span {
@@ -62,8 +62,8 @@ const t = textes[langue]
   }
   .promesse {
     max-width: 35em;
-    margin: 28px auto 0;
-    font-size: clamp(18px, 1.6vw, 20px);
+    margin: 1.75rem auto 0;
+    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
     line-height: 1.65;
     color: var(--texte-2);
   }
@@ -71,37 +71,37 @@ const t = textes[langue]
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    max-width: 940px;
-    margin: 44px auto 0;
-    padding: 10px 10px 10px 24px;
-    border-radius: 14px;
+    gap: 1.5rem;
+    max-width: 66rem;
+    margin: 2.75rem auto 0;
+    padding: 0.625rem 0.625rem 0.625rem 1.5rem;
+    border-radius: 0.875rem;
     background: var(--surface);
     box-shadow: inset 0 0 0 1px var(--trait-2);
   }
   .commande code {
-    font-size: 14px;
+    font-size: max(13px, 0.875rem);
     line-height: 1.8;
     text-align: left;
     overflow-wrap: anywhere;
   }
   .commande button {
     flex: none;
-    min-width: 88px;
-    min-height: 44px;
-    padding: 0 20px;
-    border-radius: 8px;
+    min-width: 5.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.5rem;
     background: var(--ambre);
     color: #1a1206;
-    font-size: 15px;
+    font-size: max(13px, 0.9375rem);
     font-weight: 600;
   }
   .commande button:hover {
     background: #ffbb5c;
   }
   .avec {
-    margin-top: 20px;
-    font-size: 15px;
+    margin-top: 1.25rem;
+    font-size: max(13px, 0.9375rem);
     color: var(--texte-3);
   }
   .avec a {
@@ -114,17 +114,17 @@ const t = textes[langue]
     text-decoration-color: var(--ambre);
   }
   #questions {
-    padding-top: clamp(104px, 13vw, 176px);
+    padding-top: clamp(6.5rem, 13vw, 11rem);
   }
   .question {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 96px;
-    padding: clamp(40px, 4.6vw, 60px) 0;
+    gap: 1.25rem 6rem;
+    padding: clamp(2.5rem, 4.6vw, 3.75rem) 0;
     border-top: 1px solid var(--trait);
   }
   .question h3 {
-    font-size: clamp(24px, 2.3vw, 30px);
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
     line-height: 1.2;
   }
   .question p {
@@ -133,18 +133,22 @@ const t = textes[langue]
   }
   #installer {
     --lueur: radial-gradient(ellipse 65% 85% at 50% 100%, rgb(240 166 64 / 0.2), rgb(240 166 64 / 0.07) 45%, transparent);
-    max-width: 816px;
-    padding-top: clamp(88px, 10vw, 144px);
-    padding-bottom: clamp(112px, 13vw, 176px);
+    max-width: 51rem;
+    padding-top: clamp(5.5rem, 10vw, 9rem);
+    padding-bottom: clamp(7rem, 13vw, 11rem);
   }
   #installer h2 {
-    margin-bottom: clamp(36px, 4.4vw, 56px);
+    margin-bottom: clamp(2.25rem, 4.4vw, 3.5rem);
     text-align: center;
   }
   /* Au doigt, la démo et les étapes se calent au centre. À la souris : src/scripts/defilement.ts. */
-  @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     :global(html) {
       scroll-behavior: smooth;
+    }
+  }
+  @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    :global(html) {
       scroll-snap-type: y proximity;
     }
     main :global(.demo),
@@ -156,12 +160,12 @@ const t = textes[langue]
     .commande {
       flex-direction: column;
       align-items: stretch;
-      gap: 18px;
-      margin-top: 36px;
-      padding: 20px;
+      gap: 1.125rem;
+      margin-top: 2.25rem;
+      padding: 1.25rem;
     }
     .commande code {
-      font-size: 13px;
+      font-size: max(13px, 0.8125rem);
     }
     .question {
       grid-template-columns: minmax(0, 1fr);

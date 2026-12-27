@@ -1,46 +1,46 @@
 .docs {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 0 clamp(48px, 8vw, 112px);
-  padding-block: 48px 128px;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 0 clamp(3rem, 8vw, 7rem);
+  padding-block: 3rem 8rem;
 }
 .docs main {
   min-width: 0;
-  max-width: 760px;
+  max-width: 54rem;
 }
 .docs h1 {
-  font-size: clamp(36px, 4.4vw, 52px);
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
   line-height: 1.12;
 }
 .docs h2 {
-  font-size: clamp(27px, 2.8vw, 34px);
+  font-size: clamp(1.6875rem, 2.8vw, 2.125rem);
   line-height: 1.2;
 }
 .docs h3 {
-  margin-top: 44px;
-  font-size: 21px;
+  margin-top: 2.75rem;
+  font-size: 1.3125rem;
   line-height: 1.3;
 }
 .docs section {
-  padding-top: 88px;
+  padding-top: 5.5rem;
 }
 
 /* ---------- sommaire ---------- */
 .sommaire {
-  font-size: 15px;
+  font-size: max(13px, 0.9375rem);
 }
 aside.sommaire {
   position: sticky;
   top: 0;
   align-self: start;
   max-height: 100vh;
-  padding: 32px 0;
+  padding: 2rem 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #2e2e34 transparent;
 }
 .sommaire p {
-  margin: 28px 0 8px;
+  margin: 1.75rem 0 0.5rem;
   font-weight: 500;
 }
 .sommaire p:first-child {
@@ -53,7 +53,7 @@ aside.sommaire {
 }
 .sommaire li a {
   display: block;
-  padding: 6px 0;
+  padding: 0.375rem 0;
   color: var(--texte-3);
 }
 .sommaire li a:hover {
@@ -66,28 +66,28 @@ aside.sommaire {
 /* ---------- texte ---------- */
 .docs section > :is(p, ul, ol),
 .docs .chapeau {
-  margin: 20px 0 0;
+  margin: 1.25rem 0 0;
   line-height: 1.75;
   color: var(--texte-courant);
 }
 .docs .chapeau {
-  font-size: 19px;
+  font-size: 1.1875rem;
   color: var(--texte-2);
 }
 .docs section > .groupe {
-  margin: 0 0 12px;
-  font-size: 15px;
+  margin: 0 0 0.75rem;
+  font-size: max(13px, 0.9375rem);
   color: var(--texte-3);
 }
 .docs section > h3 + p {
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 .docs section > :is(ul, ol) {
-  padding-left: 22px;
+  padding-left: 1.375rem;
 }
 .docs section li {
-  margin-top: 8px;
-  padding-left: 6px;
+  margin-top: 0.5rem;
+  padding-left: 0.375rem;
 }
 .docs section li::marker {
   color: #6e6e76;
@@ -106,19 +106,19 @@ aside.sommaire {
   text-decoration-color: var(--ambre);
 }
 .docs section code {
-  font-size: 0.86em;
+  font-size: max(12px, 0.86em);
 }
 .docs section :is(p, li, td) code {
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: 2px 0.375rem;
+  border-radius: 0.3125rem;
   background: #1a1a1d;
   color: var(--texte);
   overflow-wrap: anywhere;
 }
 .docs blockquote {
-  margin: 20px 0 0;
-  padding: 18px 22px;
-  border-radius: 10px;
+  margin: 1.25rem 0 0;
+  padding: 1.125rem 1.375rem;
+  border-radius: 0.625rem;
   background: #151517;
   line-height: 1.75;
   color: #d8d8da;
@@ -127,9 +127,9 @@ aside.sommaire {
 /* ---------- commandes ---------- */
 .docs pre {
   flex: 1;
-  margin: 20px 0 0;
-  padding: 20px 22px;
-  border-radius: 10px;
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.375rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   font-size: 15px;
   line-height: 1.75;
@@ -139,24 +139,24 @@ aside.sommaire {
 .docs .commande {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-top: 20px;
-  padding: 6px;
-  border-radius: 10px;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.375rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px #26262b;
 }
 .docs .commande pre {
   margin: 0;
-  padding: 14px 10px 14px 16px;
+  padding: 0.875rem 0.625rem 0.875rem 1rem;
 }
 .docs .commande button {
   flex: none;
-  min-width: 84px;
-  min-height: 44px;
-  border-radius: 6px;
+  min-width: 5.25rem;
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
   color: var(--ambre);
-  font-size: 14px;
+  font-size: max(13px, 0.875rem);
   font-weight: 500;
 }
 .docs .commande button:hover {
@@ -166,21 +166,21 @@ aside.sommaire {
 /* ---------- tableaux ---------- */
 .docs table {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 1.5rem;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 16px;
+  font-size: max(14px, 1rem);
   line-height: 1.6;
   color: var(--texte-courant);
 }
 .docs :is(th, td) {
-  padding: 14px 20px 14px 0;
+  padding: 0.875rem 1.25rem 0.875rem 0;
   border-bottom: 1px solid var(--trait);
   text-align: left;
   vertical-align: top;
 }
 .docs th {
-  font-size: 14px;
+  font-size: max(13px, 0.875rem);
   font-weight: 500;
   color: var(--texte-3);
 }
@@ -197,22 +197,22 @@ aside.sommaire {
 @media (max-width: 760px) {
   .docs {
     display: block;
-    padding-block: 0 88px;
+    padding-block: 0 5.5rem;
   }
   .docs h1 {
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
   .docs section {
-    padding-top: 72px;
-    scroll-margin-top: 36px;
+    padding-top: 4.5rem;
+    scroll-margin-top: 2.25rem;
   }
 
   details.sommaire {
     position: sticky;
     z-index: 3;
     top: 0;
-    margin: 0 -20px;
-    padding: 0 20px;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
     border-bottom: 1px solid var(--trait);
     background: var(--fond);
   }
@@ -220,7 +220,7 @@ aside.sommaire {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 52px;
+    min-height: 3.25rem;
     list-style: none;
     cursor: pointer;
   }
@@ -229,8 +229,8 @@ aside.sommaire {
   }
   .sommaire summary::after {
     content: '';
-    width: 8px;
-    height: 8px;
+    width: 0.5rem;
+    height: 0.5rem;
     border: solid var(--texte-3);
     border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg) translate(-3px, -3px);
@@ -240,11 +240,11 @@ aside.sommaire {
   }
   details.sommaire nav {
     max-height: 65vh;
-    padding: 8px 0 24px;
+    padding: 0.5rem 0 1.5rem;
     overflow-y: auto;
   }
   details.sommaire li a {
-    padding: 11px 0;
+    padding: 0.6875rem 0;
   }
 
   .docs .commande {
@@ -253,8 +253,8 @@ aside.sommaire {
   }
   .docs .commande pre {
     align-self: stretch;
-    padding: 14px;
-    font-size: 14px;
+    padding: 0.875rem;
+    font-size: max(13px, 0.875rem);
   }
   .docs .commande button {
     align-self: flex-end;
@@ -273,7 +273,7 @@ aside.sommaire {
     width: auto;
   }
   .docs tr {
-    padding: 16px 0;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--trait);
   }
   .docs td {
@@ -281,7 +281,7 @@ aside.sommaire {
     border: 0;
   }
   .docs td + td {
-    margin-top: 6px;
+    margin-top: 0.375rem;
   }
   .docs .colonnes-3 td:last-child::before {
     content: attr(data-colonne) ': ';
