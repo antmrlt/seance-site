@@ -3,7 +3,9 @@ import { lireDocs } from '../donnees/docs'
 import Page from '../layouts/Page.astro'
 import '../styles/docs.css'
 import { textes, type Langue } from '../textes'
+import Chaine from './Chaine.astro'
 import Sommaire from './Sommaire.astro'
+import Tuile from './Tuile.astro'
 
 interface Props {
   langue: Langue
@@ -11,11 +13,19 @@ interface Props {
 const { langue } = Astro.props
 const t = textes[langue].docs
 const groupes = await lireDocs(langue)
+
+// Les sections qui décrivent un parcours ont un schéma, celles d'un programme ont son logo.
+const icones = ['prowlarr', 'qbittorrent', 'disque', 'srt-merger']
+const chaines: Record<string, string[][]> = {
+  arrivals: icones.map((icone, i) => [icone, t.arrivee[i]!]),
+  'how-it-works': [['seance', 'Séance'], ['radarr', 'Radarr'], ['prowlarr', 'Prowlarr'], ['qbittorrent', 'qBittorrent'], ['disque', t.disque], ['srt-merger', 'SRT Merger']]
+}
+const logos: Record<string, string> = { vpn: 'proton-vpn', jellyfin: 'jellyfin' }
 ---
 
 <Page langue={langue} page="docs">
-  <div class="largeur docs">
-    <aside class="sommaire ordinateur"><Sommaire nom={t.sommaire} groupes={groupes} /></aside>
+  <div class="largeur docs lueur">
+    <aside class="sommaire ordinateur"><Sommaire nom={t.sommaire} groupes={groupes} repliable /></aside>
     <details class="sommaire telephone">
       <summary><span data-ici>{t.sommaire}</span></summary>
       <Sommaire nom={t.sommaire} groupes={groupes} />
@@ -26,9 +36,10 @@ const groupes = await lireDocs(langue)
       {
         groupes.map((g) =>
           g.sections.map((s, i) => (
-            <section id={s.ancre}>
-              {i === 0 && <p class="groupe">{g.nom}</p>}
-              <h2>{s.titre}</h2>
+            <section id={s.ancre} class:list={{ chapitre: i === 0 }}>
+              {i === 0 && <p class="groupe" data-parait>{g.nom}</p>}
+              <h2>{logos[s.ancre] && <Tuile nom={logos[s.ancre]!} taille={40} />}{s.titre}</h2>
+              {chaines[s.ancre] && <Chaine etapes={chaines[s.ancre]!} />}
               <Fragment set:html={s.html} />
             </section>
           ))

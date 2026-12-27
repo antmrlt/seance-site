@@ -59,6 +59,6 @@ export default {
     linux: 'Docker 28 or later, x86-64 or 64-bit ARM processor.',
     windows: 'Windows 10 or 11, 64-bit. Asks for permission for qBittorrent.'
   },
-  docs: { titre: 'Documentation', page: 'Séance documentation', intro: 'Install Séance, use it, and open it to your other devices.', sommaire: 'Contents' },
+  docs: { titre: 'Documentation', page: 'Séance documentation', intro: 'Install Séance, use it, and open it to your other devices.', sommaire: 'Contents', arrivee: ['Search', 'Download', 'Filing', 'Subtitles'], disque: 'Your disk' },
   pied: ['Séance, free software under the GPL-3.0 licence', 'Logos belong to their projects, which have no official link to Séance.']
 } satisfies Textes

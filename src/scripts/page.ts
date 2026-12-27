@@ -13,8 +13,13 @@ document.addEventListener('click', async (e) => {
     } catch {
       dit = echec!
     }
+    const bloc = bouton.closest('.commande')!
+    bloc.classList.toggle('copiee', dit === copie)
     bouton.textContent = dit
-    setTimeout(() => (bouton.textContent = copier!), 1800)
+    setTimeout(() => {
+      bouton.textContent = copier!
+      bloc.classList.remove('copiee')
+    }, 1800)
   }
   const systeme = cible.closest<HTMLElement>('[data-systeme]')?.dataset.systeme
   if (systeme) choisir(systeme)

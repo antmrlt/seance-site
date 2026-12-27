@@ -1,0 +1,97 @@
+---
+import Tuile from './Tuile.astro'
+
+// Un parcours en étapes : une lumière passe d'une icône à la suivante quand le schéma arrive à l'écran.
+interface Props {
+  etapes: string[][]
+}
+const { etapes } = Astro.props
+---
+
+<ol class="chaine" data-parait>
+  {etapes.map(([icone, nom], i) => <li style={`--rang:${i}`}><Tuile nom={icone!} taille={56} /><span class="nom">{nom}</span></li>)}
+</ol>
+
+<style>
+  .chaine {
+    --pas: 0.45s;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 1.75rem 0 0;
+    padding: 1.75rem 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    background: radial-gradient(ellipse 70% 120% at 50% 0, rgb(240 166 64 / 0.1), transparent), var(--surface);
+    list-style: none;
+  }
+  .chaine li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  li > :global(.tuile) {
+    animation: allume 0.5s calc(var(--rang) * var(--pas)) backwards;
+  }
+  .nom {
+    font-size: max(12px, 0.875rem);
+    line-height: 1.3;
+    color: var(--texte-2);
+  }
+  /* La ligne s'arrête avant chaque icône. */
+  li + li::before {
+    content: '';
+    position: absolute;
+    top: calc(1.75rem - 1px);
+    right: calc(50% + 2.5rem);
+    left: calc(-50% + 2.5rem);
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(var(--ambre), var(--ambre)) 0 / 100% 100% no-repeat var(--trait-2);
+    animation: remplit var(--pas) calc((var(--rang) - 1) * var(--pas) + 0.15s) linear backwards;
+  }
+  :global(.attend).chaine li > :global(.tuile),
+  :global(.attend).chaine li::before {
+    animation-play-state: paused;
+  }
+  @keyframes allume {
+    from {
+      opacity: 0.25;
+      transform: scale(0.88);
+    }
+  }
+  @keyframes remplit {
+    from {
+      background-size: 0 100%;
+    }
+  }
+  @media (max-width: 760px) {
+    .chaine {
+      grid-auto-flow: row;
+      gap: 1.75rem;
+      padding: 1.5rem;
+    }
+    .chaine li {
+      flex-direction: row;
+      gap: 1rem;
+      text-align: left;
+    }
+    li + li::before {
+      top: -1.375rem;
+      right: auto;
+      left: calc(1.75rem - 1px);
+      width: 2px;
+      height: 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li > :global(.tuile),
+    li + li::before {
+      animation: none;
+    }
+  }
+</style>

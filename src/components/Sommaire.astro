@@ -4,17 +4,17 @@ import type { Groupe } from '../donnees/docs'
 interface Props {
   nom: string
   groupes: Groupe[]
+  /** Une seule rubrique ouverte à la fois, celle de la lecture (src/scripts/docs.ts). */
+  repliable?: boolean
 }
-const { nom, groupes } = Astro.props
+const { nom, groupes, repliable } = Astro.props
 ---
 
 <nav aria-label={nom}>
   {
-    groupes.map((g) => (
-      <>
-        <p>{g.nom}</p>
-        <ul>{g.sections.map((s) => <li><a href={`#${s.ancre}`}>{s.titre}</a></li>)}</ul>
-      </>
-    ))
+    groupes.map((g, i) => {
+      const liens = <ul>{g.sections.map((s) => <li><a href={`#${s.ancre}`}>{s.titre}</a></li>)}</ul>
+      return repliable ? <details name="rubrique" open={i === 0}><summary>{g.nom}</summary>{liens}</details> : <><p>{g.nom}</p>{liens}</>
+    })
   }
 </nav>
