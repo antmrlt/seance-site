@@ -1,22 +1,12 @@
-// Les étapes du trajet s'affichent au défilement, dans l'ordre, une seule fois.
-const etapes = [...document.querySelectorAll<HTMLElement>('[data-etape]')]
-
+// Les étapes du trajet s'affichent en descendant, et se défont en remontant.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // La zone observée s'étend sans fin vers le haut : seul compte le passage du bas de la fenêtre,
+  // même si un saut dans la page enjambe plusieurs étapes.
   const oeil = new IntersectionObserver(
     (entrees) => {
-      for (const { target, isIntersecting, boundingClientRect } of entrees) {
-        if (!isIntersecting && boundingClientRect.top >= 0) {
-          target.classList.add('attend')
-          continue
-        }
-        // Arrivée directe plus bas dans la page : les étapes sautées s'affichent aussi.
-        for (const e of etapes.slice(0, etapes.indexOf(target as HTMLElement) + 1)) {
-          e.classList.remove('attend')
-          oeil.unobserve(e)
-        }
-      }
+      for (const { target, isIntersecting } of entrees) target.classList.toggle('attend', !isIntersecting)
     },
-    { threshold: 0.4 }
+    { threshold: 0.4, rootMargin: '1000000px 0px 0px 0px' }
   )
-  etapes.forEach((e) => oeil.observe(e))
+  document.querySelectorAll('[data-etape]').forEach((e) => oeil.observe(e))
 }

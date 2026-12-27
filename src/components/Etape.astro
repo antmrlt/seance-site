@@ -148,17 +148,23 @@ const traces = [
     transition: opacity 0.7s 0.6s, transform 0.7s 0.6s var(--doux);
   }
 
-  /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible. */
+  /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible.
+     En remontant, l'ordre s'inverse : le contenu s'efface d'abord, puis la ligne se retire. */
   .attend .lumiere {
     clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s 0.15s linear;
   }
   .attend .icone {
     opacity: 0.25;
     transform: scale(0.88);
+    transition-duration: 0.35s;
+    transition-delay: 0s;
   }
   .attend .apparait {
     opacity: 0;
     transform: translateY(16px);
+    transition-duration: 0.35s;
+    transition-delay: 0s;
   }
 
   @media (max-width: 860px) {
