@@ -1,0 +1,128 @@
+---
+import { adresse, DEPOT, textes, type Langue } from '../textes'
+
+interface Props {
+  langue: Langue
+}
+const { langue } = Astro.props
+const t = textes[langue]
+const docs = adresse(langue, 'docs')
+---
+
+<footer>
+  <div class="largeur">
+    <div class="infos">
+      <nav aria-label={t.menu.pied}><a href={docs}>{t.menu.docs}</a><a href={`${docs}#contribute`}>{t.menu.contribuer}</a><a href={DEPOT}>GitHub</a></nav>
+      <p>{t.pied[0]}<br />{t.pied[1]}</p>
+    </div>
+    <div class="cadre" aria-hidden="true">
+      <div class="mot">{[...'séance'].map((l) => <span data-lettre={l}><b>{l}</b></span>)}</div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--trait);
+    font-size: max(13px, 0.875rem);
+    color: var(--texte-3);
+  }
+  .infos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    padding-top: clamp(2.5rem, 4.6vw, 3.75rem);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    font-size: max(15px, 1.0625rem);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--texte);
+  }
+  a:hover {
+    color: var(--ambre);
+  }
+  .infos p {
+    padding-top: 0.625rem;
+  }
+
+  /* Le nom remplit la colonne : sa taille suit la largeur du cadre. */
+  .cadre {
+    container-type: inline-size;
+    overflow-y: clip; /* sur l'accueil, le mot sort du bas de la page (src/scripts/parallaxe.ts) */
+    padding-top: clamp(3rem, 7vw, 6rem);
+  }
+  /* Le bas de la page coupe les lettres. */
+  .mot {
+    display: flex;
+    justify-content: space-between;
+    height: 0.91em;
+    margin: -0.25em -0.022em 0; /* sur les côtés : le blanc des lettres, pour s'aligner sur les textes */
+    padding-top: 0.25em; /* la place pour que le flou s'efface en haut */
+    overflow-y: clip;
+    mask: linear-gradient(transparent, #000 0.25em) no-clip;
+    font: 600 30.9cqw/1 var(--police-titre);
+    color: var(--texte);
+    user-select: none;
+    cursor: default;
+  }
+  /* Au survol la lettre file vers le haut dans un flou, sa copie ambre monte et devient nette.
+     C'est la case, immobile, qui reçoit la souris : la lettre qui bouge ne perd pas le survol. */
+  .mot span {
+    position: relative;
+    height: 1em;
+    margin-top: -0.04em;
+  }
+  .mot b,
+  .mot span::after {
+    display: block;
+    font-weight: inherit;
+    pointer-events: none;
+    transition: 0.7s cubic-bezier(0.3, 0.9, 0.25, 1) 0.12s;
+    transition-property: transform, filter, opacity;
+  }
+  .mot span::after {
+    content: attr(data-lettre);
+    position: absolute;
+    inset: 0;
+    color: var(--ambre);
+  }
+  .mot span:hover b,
+  .mot span:hover::after {
+    transition-duration: 0.55s;
+    transition-delay: 0s;
+  }
+  .mot span:hover b {
+    transform: translateY(-40%);
+    filter: blur(0.09em);
+    opacity: 0;
+  }
+  .mot span:not(:hover)::after {
+    transform: translateY(40%);
+    filter: blur(0.09em);
+    opacity: 0;
+  }
+  /* Sans mouvement ni flou : la lettre change seulement de couleur. */
+  @media (prefers-reduced-motion: reduce) {
+    .mot span::after {
+      content: none;
+    }
+    .mot span b {
+      transform: none !important;
+      filter: none !important;
+      opacity: 1 !important;
+      transition: color 0.2s;
+    }
+    .mot span:hover b {
+      color: var(--ambre);
+    }
+  }
+</style>

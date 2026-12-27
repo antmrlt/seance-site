@@ -131,6 +131,14 @@ pre {
   background: var(--lueur);
   pointer-events: none;
 }
+/* La mise au point des éléments qui arrivent à l'écran (src/scripts/flou.ts). */
+.point {
+  transition: filter 0.9s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.9s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.point.flou {
+  filter: blur(1rem);
+  opacity: 0;
+}
 .telephone {
   display: none;
 }
@@ -164,6 +172,43 @@ pre {
   color: #1a1206;
 }
 
+/* D'une page à l'autre : l'ancienne se floute et s'efface, la nouvelle fait sa mise au point. L'en-tête reste en place.
+   Vers la documentation, tout glisse de droite à gauche ; vers l'accueil, de gauche à droite (data-sens, Page.astro).
+   Un navigateur qui ne connaît pas ces transitions change de page normalement. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .entete {
+    view-transition-name: entete;
+  }
+  ::view-transition-old(root) {
+    animation: page-part 0.32s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-arrive 0.65s 0.2s cubic-bezier(0.16, 0.84, 0.3, 1) both;
+  }
+  [data-sens='docs'] {
+    --glisse: -28vw;
+  }
+  [data-sens='accueil'] {
+    --glisse: 28vw;
+  }
+}
+@keyframes page-part {
+  to {
+    filter: blur(1rem);
+    opacity: 0;
+    transform: translateX(var(--glisse, 0px));
+  }
+}
+@keyframes page-arrive {
+  from {
+    filter: blur(1.25rem);
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--glisse, 0px)));
+  }
+}
 .entete {
   display: flex;
   align-items: center;
@@ -186,27 +231,4 @@ pre {
   color: var(--texte);
   font: 600 1.25rem var(--police-titre);
   letter-spacing: -0.03em;
-}
-
-footer {
-  border-top: 1px solid var(--trait);
-  font-size: max(13px, 0.875rem);
-  color: var(--texte-3);
-}
-footer .largeur {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 1.75rem;
-}
-footer .largeur div {
-  display: flex;
-  gap: 1.5rem;
-}
-footer a {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
 }

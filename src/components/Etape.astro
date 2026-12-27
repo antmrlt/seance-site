@@ -62,7 +62,7 @@ const traces = [
     grid-area: icone;
     position: relative;
     z-index: 1;
-    transition: opacity 0.5s, transform 0.5s var(--doux);
+    transition: opacity 0.5s, filter 0.6s, transform 0.5s var(--doux);
   }
   .texte {
     grid-area: texte;
@@ -144,18 +144,20 @@ const traces = [
   }
 
   .apparait {
-    transition: opacity 0.6s 0.1s, transform 0.6s 0.1s var(--doux);
+    transition: opacity 0.6s 0.1s, filter 0.8s 0.1s, transform 0.6s 0.1s var(--doux);
   }
 
   /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible. */
   .attend .icone {
     opacity: 0.25;
+    filter: blur(0.375rem);
     transform: scale(0.88);
     transition-duration: 0.35s;
     transition-delay: 0s;
   }
   .attend .apparait {
     opacity: 0;
+    filter: blur(0.75rem);
     transform: translateY(1rem);
     transition-duration: 0.35s;
     transition-delay: 0s;

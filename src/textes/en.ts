@@ -3,7 +3,7 @@ import type { Textes } from '.'
 export default {
   titre: 'Séance: films and series from a single window',
   description: 'Séance installs qBittorrent, Prowlarr, Radarr and Sonarr, connects them, and runs them all from a single window.',
-  menu: { aria: 'Main', accueil: 'Séance, home', securite: 'Security', docs: 'Documentation', contribuer: 'Contribute', autre: 'Français', contenu: 'Skip to content' },
+  menu: { aria: 'Main', accueil: 'Séance, home', docs: 'Documentation', contribuer: 'Contribute', autre: 'Français', contenu: 'Skip to content', pied: 'Footer' },
   copier: 'Copy',
   copie: 'Copied',
   echec: 'Failed',
@@ -57,7 +57,7 @@ export default {
     titre: 'Install Séance',
     systeme: 'System',
     linux: 'Docker 28 or later, x86-64 or 64-bit ARM processor.',
-    windows: 'Windows 10 or 11, 64-bit. Asks for permission for qBittorrent.'
+    windows: 'Windows 10 or 11, 64-bit. The command needs git. Asks for permission for qBittorrent.'
   },
   docs: { titre: 'Documentation', page: 'Séance documentation', intro: 'Install Séance, use it, and open it to your other devices.', sommaire: 'Contents', arrivee: ['Search', 'Download', 'Filing', 'Subtitles'], disque: 'Your disk' },
   pied: ['Séance, free software under the GPL-3.0 licence', 'Logos belong to their projects, which have no official link to Séance.']

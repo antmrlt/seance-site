@@ -3,6 +3,7 @@ import '@fontsource-variable/inter-tight/wght.css'
 import '@fontsource-variable/inter/wght.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import '../styles/base.css'
+import Pied from '../components/Pied.astro'
 import Symbole from '../components/Symbole.astro'
 import { adresse, BASE, DEPOT, textes, type Langue } from '../textes'
 
@@ -39,25 +40,32 @@ const description = page === 'docs' ? t.docs.intro : t.description
     <meta property="og:description" content={description} />
     <meta property="og:image" content={complete(`${BASE}partage.jpg`)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Le sens du glissement entre l'accueil et la documentation (base.css). À poser avant la première image, donc ici.
+      addEventListener('pagereveal', (e) => {
+        const avant = window.navigation?.activation?.from?.url
+        if (!e.viewTransition || !avant) return
+        const docs = (chemin) => /\/docs\/$/.test(chemin)
+        const ici = docs(location.pathname)
+        if (docs(new URL(avant).pathname) === ici) return // changement de langue : flou seul
+        const racine = document.documentElement
+        racine.dataset.sens = ici ? 'docs' : 'accueil'
+        e.viewTransition.finished.finally(() => delete racine.dataset.sens)
+      })
+    </script>
   </head>
   <body data-copier={t.copier} data-copie={t.copie} data-echec={t.echec}>
     <a class="evitement" href="#contenu">{t.menu.contenu}</a>
     <header class="largeur entete">
       <a class="marque" href={accueil} aria-label={t.menu.accueil}><Symbole taille={26} />séance</a>
       <nav aria-label={t.menu.aria}>
-        <a class="ordinateur" href={page === 'docs' ? '#security' : `${accueil}#questions`}>{t.menu.securite}</a>
         <a href={docs} aria-current={page === 'docs' ? 'page' : undefined}>{t.menu.docs}</a>
         <a class="ordinateur" href={DEPOT}>GitHub</a>
         <a href={adresse(autre, page)} lang={autre} hreflang={autre} aria-label={t.menu.autre} data-langue>{autre.toUpperCase()}</a>
       </nav>
     </header>
     <slot />
-    <footer>
-      <div class="largeur">
-        <p>{t.pied[0]}<br />{t.pied[1]}</p>
-        <div><a href={docs}>{t.menu.docs}</a><a href={`${docs}#contribute`}>{t.menu.contribuer}</a><a href={DEPOT}>GitHub</a></div>
-      </div>
-    </footer>
+    <Pied langue={langue} />
     <script>
       import '../scripts/page'
       import '../scripts/barre'

@@ -1,7 +1,7 @@
 export default {
   titre: 'Séance : films et séries, d’une seule fenêtre',
   description: 'Séance installe qBittorrent, Prowlarr, Radarr et Sonarr, les relie entre eux et les pilote depuis une seule fenêtre.',
-  menu: { aria: 'Principale', accueil: 'Séance, accueil', securite: 'Sécurité', docs: 'Documentation', contribuer: 'Contribuer', autre: 'English', contenu: 'Aller au contenu' },
+  menu: { aria: 'Principale', accueil: 'Séance, accueil', docs: 'Documentation', contribuer: 'Contribuer', autre: 'English', contenu: 'Aller au contenu', pied: 'Pied de page' },
   copier: 'Copier',
   copie: 'Copié',
   echec: 'Échec',
@@ -55,7 +55,7 @@ export default {
     titre: 'Installer Séance',
     systeme: 'Système',
     linux: 'Docker 28 ou plus récent, processeur x86-64 ou ARM 64 bits.',
-    windows: 'Windows 10 ou 11, 64 bits. Autorisation demandée pour qBittorrent.'
+    windows: 'Windows 10 ou 11, 64 bits. La commande demande git. Autorisation demandée pour qBittorrent.'
   },
   docs: { titre: 'Documentation', page: 'Documentation de Séance', intro: 'Installer Séance, s’en servir, et l’ouvrir à d’autres appareils.', sommaire: 'Sommaire', arrivee: ['Recherche', 'Téléchargement', 'Rangement', 'Sous-titres'], disque: 'Ton disque' },
   pied: ['Séance, logiciel libre sous licence GPL-3.0', 'Les logos appartiennent à leurs projets, sans lien officiel avec Séance.']
