@@ -62,7 +62,7 @@ const traces = [
     grid-area: icone;
     position: relative;
     z-index: 1;
-    transition: opacity 0.5s 0.55s, transform 0.5s 0.55s var(--doux);
+    transition: opacity 0.5s, transform 0.5s var(--doux);
   }
   .texte {
     grid-area: texte;
@@ -92,7 +92,7 @@ const traces = [
     color: var(--texte-courant);
   }
 
-  /* Le tracé : une ligne grise, et la même en ambre qui se découvre en descendant. */
+  /* Le tracé : une ligne grise, et la même en ambre, remplie au rythme du défilement (--plein, de 0 à 1). */
   .trace svg {
     position: absolute;
     inset: 0;
@@ -104,8 +104,7 @@ const traces = [
   }
   .lumiere {
     color: var(--ambre);
-    clip-path: inset(0);
-    transition: clip-path 0.9s linear;
+    clip-path: inset(0 0 calc((1 - var(--plein, 1)) * 100%) 0);
   }
   /* Du centre de l'icône précédente au centre de celle-ci, moins une demi-icône et 24 px de vide à chaque bout. */
   .large {
@@ -145,15 +144,10 @@ const traces = [
   }
 
   .apparait {
-    transition: opacity 0.7s 0.6s, transform 0.7s 0.6s var(--doux);
+    transition: opacity 0.6s 0.1s, transform 0.6s 0.1s var(--doux);
   }
 
-  /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible.
-     En remontant, l'ordre s'inverse : le contenu s'efface d'abord, puis la ligne se retire. */
-  .attend .lumiere {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.6s 0.15s linear;
-  }
+  /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible. */
   .attend .icone {
     opacity: 0.25;
     transform: scale(0.88);
@@ -202,8 +196,7 @@ const traces = [
   }
   @media (prefers-reduced-motion: reduce) {
     .icone,
-    .apparait,
-    .lumiere {
+    .apparait {
       transition: none;
     }
   }
