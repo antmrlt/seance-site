@@ -24,24 +24,21 @@ export default {
       ['Schéma', 'Vois quel programme fait quoi, et comment ils sont reliés.']
     ]
   },
-  programmes: { installes: 'Installés et reliés par Séance', option: 'En option' },
   trajet: {
     titre: 'Du titre au film prêt',
     intro: 'Chaque programme a un seul rôle. Séance les installe et les fait travailler ensemble.',
-    seance: ['Séance', 'Le seul écran, port 7900', 'Tu tapes un titre, sur ton PC ou ton téléphone. Séance passe la demande au bon programme.'],
-    arr: ['Radarr et Sonarr', 'Films, port 7878. Séries, port 8989', 'Radarr s’occupe des films, Sonarr des séries et de leurs nouveaux épisodes. Ils cherchent une version selon tes réglages.'],
-    prowlarr: ['Prowlarr', 'La recherche, port 9696', 'Il interroge toutes les sources que tu as ajoutées, et seulement celles-là.'],
-    qbittorrent: ['qBittorrent', 'Le téléchargement, port 8090', 'Il télécharge la version retenue. Tu suis l’avancée dans Séance, avec pause et annulation.'],
-    vpn: ['Proton VPN', 'En option, avec un abonnement payant', 'Tu peux télécharger sans VPN. Si tu actives Proton, qBittorrent ne passe plus que par lui : s’il se coupe, le téléchargement s’arrête au lieu de reprendre ta connexion normale.'],
-    disque: ['Ton disque', 'Films et séries', 'Chaque film est rangé dans un dossier à son nom. Jellyfin, en option, les lit sur ta télé.'],
-    srt: ['SRT Merger', 'Les sous-titres', 'Il les trouve dans tes langues, les cale sur la voix et les ajoute au fichier.'],
-    fin: ['C’est prêt.', 'L’affiche s’allume dans ta bibliothèque. Tu lances le film, ou tu le télécharges sur l’appareil que tu as en main.'],
-    affiche: 'Affiche de Charade',
+    seance: ['Séance', 'Tu tapes un titre, sur ton PC ou ton téléphone.'],
+    arr: ['Radarr et Sonarr', 'L’un s’occupe des films, l’autre des séries. Ils cherchent une version selon tes réglages.'],
+    prowlarr: ['Prowlarr', 'Il interroge les sources que tu as ajoutées, et seulement celles-là.'],
+    qbittorrent: ['qBittorrent', 'Il télécharge la version retenue. Tu suis l’avancée dans Séance.', 'En option, par Proton VPN (payant).'],
+    disque: ['Ton disque', 'Chaque film est rangé dans un dossier à son nom.', 'En option, Jellyfin les lit sur ta télé.'],
+    srt: ['SRT Merger', 'Il trouve les sous-titres dans tes langues, les cale sur la voix et les ajoute au fichier.'],
+    fin: ['C’est prêt.', 'Tu lances le film, ou tu le télécharges sur l’appareil que tu as en main.'],
+    image: 'Image du film Clayface',
     films: 'Films',
     series: 'Séries',
     versions: [['Bluray-1080p', 'Retenue'], ['WEBDL-1080p', '4,1 Go'], ['WEBDL-720p', '1,6 Go']],
-    avancee: ['66 %', '7 min restantes'],
-    etatsVpn: [['Sans VPN', 'Connexion normale'], ['Avec Proton', 'Adresse cachée'], ['Proton coupé', 'À l’arrêt']]
+    avancee: ['66 %', '7 min restantes']
   },
   questions: {
     titre: 'Questions',

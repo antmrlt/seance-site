@@ -3,7 +3,6 @@ import Page from '../layouts/Page.astro'
 import { COMMANDES, textes, type Langue } from '../textes'
 import Demo from './Demo.astro'
 import Installer from './Installer.astro'
-import Programmes from './Programmes.astro'
 import Trajet from './Trajet.astro'
 
 interface Props {
@@ -26,14 +25,13 @@ const t = textes[langue]
     </section>
     <div class="largeur">
       <Demo langue={langue} />
-      <Programmes langue={langue} />
     </div>
     <Trajet langue={langue} />
     <section id="questions" class="largeur">
       <h2 class="invisible">{t.questions.titre}</h2>
       {t.questions.liste.map(([question, reponse]) => <div class="question"><h3>{question}</h3><p>{reponse}</p></div>)}
     </section>
-    <section id="installer" class="largeur lueur">
+    <section id="installer" class="largeur">
       <h2>{t.installer.titre}</h2>
       <Installer langue={langue} />
     </section>
@@ -157,7 +155,6 @@ const t = textes[langue]
     color: var(--texte-courant);
   }
   #installer {
-    --lueur: radial-gradient(ellipse 65% 85% at 50% 100%, rgb(240 166 64 / 0.2), rgb(240 166 64 / 0.07) 45%, transparent);
     max-width: 51rem;
     padding-top: clamp(5.5rem, 10vw, 9rem);
     padding-bottom: clamp(7rem, 13vw, 11rem);

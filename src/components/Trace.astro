@@ -1,0 +1,33 @@
+---
+// Un tracé en S, gris, et le même en ambre par-dessus, avec une lueur au bout (Trajet.astro). Il est rempli au rythme du défilement (--plein, de 0 à 1 : src/scripts/trajet.ts).
+interface Props {
+  vers: 'droite' | 'gauche'
+}
+const [a, b] = Astro.props.vers === 'droite' ? [0, 100] : [100, 0]
+---
+
+<div class="trace" data-trace aria-hidden="true">
+  {['fond', 'lumiere'].map((c) => (
+    <svg class={c} viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d={`M${a} 0C${a} 70 ${b} 30 ${b} 100`} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+    </svg>
+  ))}
+  <div class="lueur-bout"></div>
+</div>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .fond {
+    color: var(--trait-2);
+  }
+  .lumiere {
+    color: var(--ambre);
+    clip-path: inset(0 -2px calc((1 - var(--plein, 1)) * 100%));
+  }
+</style>

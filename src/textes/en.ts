@@ -26,24 +26,21 @@ export default {
       ['How it works', 'See which program does what, and how they connect.']
     ]
   },
-  programmes: { installes: 'Installed and connected by Séance', option: 'Optional' },
   trajet: {
     titre: 'From title to finished film',
     intro: 'Each program has one job. Séance installs them and gets them working together.',
-    seance: ['Séance', 'The only screen, port 7900', 'You type a title, on your PC or your phone. Séance hands the request to the right program.'],
-    arr: ['Radarr and Sonarr', 'Films, port 7878. Series, port 8989', 'Radarr handles films, Sonarr handles series and their new episodes. They look for a version that fits your settings.'],
-    prowlarr: ['Prowlarr', 'Search, port 9696', 'It queries every source you’ve added, and only those.'],
-    qbittorrent: ['qBittorrent', 'Download, port 8090', 'It downloads the version picked. You follow along in Séance, and can pause or cancel.'],
-    vpn: ['Proton VPN', 'Optional, with a paid plan', 'You can download without a VPN. If you turn Proton on, qBittorrent only goes through it: if it drops, the download stops instead of falling back to your normal connection.'],
-    disque: ['Your disk', 'Films and series', 'Each film is filed in a folder of its own. Jellyfin, if you add it, plays them on your TV.'],
-    srt: ['SRT Merger', 'Subtitles', 'It finds them in your languages, syncs them to the voices and adds them to the file.'],
-    fin: ['It’s ready.', 'The poster lights up in your library. Play the film, or download it to the device in your hand.'],
-    affiche: 'Charade poster',
+    seance: ['Séance', 'You type a title, on your PC or your phone.'],
+    arr: ['Radarr and Sonarr', 'One handles films, the other series. They look for a version that fits your settings.'],
+    prowlarr: ['Prowlarr', 'It queries the sources you’ve added, and only those.'],
+    qbittorrent: ['qBittorrent', 'It downloads the version picked. You follow along in Séance.', 'Optionally, through Proton VPN (paid plan).'],
+    disque: ['Your disk', 'Each film is filed in a folder of its own.', 'Optionally, Jellyfin plays them on your TV.'],
+    srt: ['SRT Merger', 'It finds subtitles in your languages, syncs them to the voices and adds them to the file.'],
+    fin: ['It’s ready.', 'Play the film, or download it to the device in your hand.'],
+    image: 'Still from the film Clayface',
     films: 'Films',
     series: 'Series',
     versions: [['Bluray-1080p', 'Picked'], ['WEBDL-1080p', '4.1 GB'], ['WEBDL-720p', '1.6 GB']],
-    avancee: ['66%', '7 min left'],
-    etatsVpn: [['Without a VPN', 'Normal connection'], ['With Proton', 'Address hidden'], ['Proton drops', 'Stopped']]
+    avancee: ['66%', '7 min left']
   },
   questions: {
     titre: 'Questions',

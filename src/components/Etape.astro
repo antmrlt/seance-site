@@ -1,159 +1,148 @@
 ---
+import Trace from './Trace.astro'
 import Tuile from './Tuile.astro'
 
-// Une étape du trajet. Le tracé qui y mène part de la précédente ; une étape sur deux est à droite.
+// Une étape du trajet : le tracé qui vient de la précédente, l'icône, le texte du côté large et un exemple de l'autre.
+// Les côtés s'échangent une fois sur deux : le tracé serpente.
 interface Props {
   rang: number
-  icone?: string
+  icones: string[]
   textes: string[]
-  derniere?: boolean
+  /** Un programme facultatif, en petit sous le texte. */
+  option?: string
+  /** Nombre d'icônes de l'étape précédente : le tracé part de sous la dernière. */
+  avant?: number
 }
-const { rang, icone, textes, derniere } = Astro.props
-const [nom, role, detail] = derniere ? [textes[0], '', textes[1]] : textes
-
-// Position de la colonne centrale, en pour cent : étapes paires, puis impaires.
-const COLONNES = [61.8, 38.2]
-const BORDS = [11, 89]
-const courbe = (x: number[], a: number, b: number) => `M${x[(rang + 1) % 2]} 0C${x[(rang + 1) % 2]} ${a} ${x[rang % 2]} ${b} ${x[rang % 2]} 100`
-const traces = [
-  { classe: 'large', d: courbe(COLONNES, 62, 38) },
-  { classe: 'etroit', d: courbe(BORDS, 70, 30) }
-]
+const { rang, icones, textes, option, avant = 1 } = Astro.props
+// La moitié de la hauteur des icônes, en rem.
+const moitie = (n: number) => `${n * 2 + (n - 1) * 0.25}rem`
+const [nom, detail, enOption] = textes
 ---
 
-<li class:list={['etape', rang % 2 ? 'droite' : 'gauche', { derniere }]} data-etape>
-  {
-    rang > 0 &&
-      traces.map((t) => (
-        <div class:list={['trace', t.classe]} aria-hidden="true">
-          {['fond', 'lumiere'].map((c) => (
-            <svg class={c} viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d={t.d} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
-            </svg>
-          ))}
-        </div>
-      ))
-  }
-  <div class="icone">{icone ? <Tuile nom={icone} /> : <slot name="icone" />}</div>
+<li class:list={['etape', rang % 2 ? 'gauche' : 'droite']} style={`--avant:${moitie(avant)};--ici:${moitie(icones.length)}`} data-etape>
+  {rang > 0 && <Trace vers={rang % 2 ? 'droite' : 'gauche'} />}
+  <div class="icone">{icones.map((i) => <Tuile nom={i} taille={64} />)}</div>
   <div class="texte apparait">
     <h3>{nom}</h3>
-    {role && <p class="role">{role}</p>}
     <p class="detail">{detail}</p>
+    {option && <p class="option"><Tuile nom={option} taille={28} /><span>{enOption}</span></p>}
   </div>
-  {!derniere && <div class="exemple apparait"><slot /></div>}
+  <div class="exemple apparait"><slot /></div>
 </li>
 
 <style>
+  /* « droite » et « gauche » : le côté du texte. */
   .etape {
-    --doux: cubic-bezier(0.22, 0.8, 0.24, 1);
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1.35fr);
     align-items: center;
-    gap: 0 3.5rem;
-    height: 25rem;
+    gap: 0 3.25rem;
+    height: var(--etape);
   }
   .gauche {
-    grid-template: 'texte icone exemple' 1fr / minmax(0, 1.8fr) 5.25rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) 4.5rem minmax(0, 1fr);
   }
-  .droite {
-    grid-template: 'exemple icone texte' 1fr / minmax(0, 1fr) 5.25rem minmax(0, 1.8fr);
+  .etape > :not(:global(.trace)) {
+    grid-row: 1;
+  }
+  /* De sous l'icône précédente au-dessus de celle-ci. --colonne : du bord au centre d'une icône (Trajet.astro). */
+  .etape > :global(.trace) {
+    position: absolute;
+    inset: calc(var(--avant) - var(--etape) / 2) var(--colonne) calc(50% + var(--ici));
   }
   .icone {
-    grid-area: icone;
     position: relative;
-    z-index: 1;
-    transition: opacity 0.5s, filter 0.6s, transform 0.5s var(--doux);
+    grid-column: 2;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+  .icone > :global(.tuile) {
+    transition: filter 0.6s, transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1);
   }
   .texte {
-    grid-area: texte;
-    position: relative;
+    grid-column: 3;
+    justify-self: start;
     max-width: 25rem;
   }
-  .gauche .texte {
-    justify-self: end;
-  }
   .exemple {
-    grid-area: exemple;
-    position: relative;
-    min-width: 0;
+    grid-column: 1;
+    justify-self: end;
+    width: min(100%, 20.625rem);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    font-size: max(13px, 0.9375rem);
+  }
+  .gauche .texte {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+  }
+  .gauche .exemple {
+    grid-column: 3;
+    justify-self: start;
   }
   h3 {
-    font-size: clamp(1.75rem, 2.7vw, 2.125rem);
+    font-size: clamp(1.6875rem, 2.7vw, 2.375rem);
     line-height: 1.15;
   }
-  .role {
-    margin-top: 0.625rem;
-    font-size: max(13px, 0.9375rem);
-    color: var(--texte-3);
-  }
   .detail {
-    margin-top: 1.125rem;
-    line-height: 1.7;
+    margin-top: 0.625rem;
     color: var(--texte-courant);
   }
-
-  /* Le tracé : une ligne grise, et la même en ambre, remplie au rythme du défilement (--plein, de 0 à 1). */
-  .trace svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+    font-size: max(13px, 0.9375rem);
+    line-height: 1.45;
+    color: var(--texte-2);
   }
-  .fond {
-    color: var(--trait-2);
-  }
-  .lumiere {
-    color: var(--ambre);
-    clip-path: inset(0 0 calc((1 - var(--plein, 1)) * 100%) 0);
-  }
-  /* Du centre de l'icône précédente au centre de celle-ci, moins une demi-icône et 24 px de vide à chaque bout. */
-  .large {
-    --depart: 4.125rem;
-    --arrivee: 4.125rem;
-    position: absolute;
-    left: 0;
-    top: calc(var(--depart) - 12.5rem);
-    width: 100%;
-    height: calc(50% + 12.5rem - var(--depart) - var(--arrivee));
-  }
-  .derniere .large {
-    --arrivee: 14.625rem;
-  }
-  .etroit {
-    display: none;
+  .gauche .option {
+    justify-content: flex-end;
   }
 
-  .derniere {
-    height: 38.75rem;
-  }
-  .derniere .icone {
-    width: 17.5rem;
-    margin-left: -6.125rem;
-  }
-  .derniere .texte {
-    max-width: 31.125rem;
-    padding-left: 6.125rem;
-  }
-  .derniere h3 {
-    font-size: clamp(2.375rem, 4.8vw, 3.75rem);
-    line-height: 1.1;
-  }
-  .derniere .detail {
-    margin-top: 1.25rem;
-    font-size: 1.125rem;
-  }
-
-  .apparait {
-    transition: opacity 0.6s 0.1s, filter 0.8s 0.1s, transform 0.6s 0.1s var(--doux);
+  @media (max-width: 860px) {
+    .etape {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+      height: auto;
+      padding: 1.75rem 0;
+    }
+    .etape > :global(.trace) {
+      display: none;
+    }
+    .etape .icone {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+    .etape .texte {
+      grid-column: 2;
+      justify-self: start;
+      text-align: left;
+    }
+    .etape .exemple {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+    }
+    .gauche .option {
+      justify-content: flex-start;
+    }
   }
 
   /* « attend » est posé par src/scripts/trajet.ts : sans JavaScript, tout est visible. */
-  .attend .icone {
-    opacity: 0.25;
-    filter: blur(0.375rem);
+  .apparait {
+    transition: opacity 0.6s 0.1s, filter 0.8s 0.1s, transform 0.6s 0.1s cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+  .attend .icone > :global(.tuile) {
+    /* Assombrie, pas transparente : la ligne passe derrière. */
+    filter: grayscale(1) brightness(0.5) blur(0.125rem);
     transform: scale(0.88);
-    transition-duration: 0.35s;
-    transition-delay: 0s;
   }
   .attend .apparait {
     opacity: 0;
@@ -162,42 +151,8 @@ const traces = [
     transition-duration: 0.35s;
     transition-delay: 0s;
   }
-
-  @media (max-width: 860px) {
-    .etape,
-    .derniere {
-      grid-template: 'trace' auto 'icone' auto 'texte' auto 'exemple' auto / minmax(0, 1fr);
-      gap: 0;
-      height: auto;
-    }
-    .large {
-      display: none;
-    }
-    .etroit {
-      display: block;
-      grid-area: trace;
-      position: relative;
-      height: 8.25rem;
-      margin: 1.75rem 0;
-    }
-    .droite .icone {
-      justify-self: end;
-    }
-    .gauche .texte {
-      justify-self: start;
-    }
-    .texte,
-    .derniere .texte {
-      max-width: none;
-      padding: 1.625rem 0 1.75rem;
-    }
-    .derniere .icone {
-      width: 15rem;
-      margin: 0;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .icone,
+    .icone > :global(.tuile),
     .apparait {
       transition: none;
     }
