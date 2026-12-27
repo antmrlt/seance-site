@@ -15,7 +15,7 @@ const VOIX = [3, 5, 11, 17, 13, 8, 14, 19, 10, 4, 2, 2, 3, 2, 7, 13, 18, 12, 16,
 const REPLIQUES = [[3, 21], [32, 16], [56, 19], [81, 14]]
 ---
 
-<section id="trajet" class="largeur">
+<section id="trajet" class="largeur lueur">
   <div class="intro">
     <h2>{t.titre}</h2>
     <p>{t.intro}</p>
@@ -70,6 +70,10 @@ const REPLIQUES = [[3, 21], [32, 16], [56, 19], [81, 14]]
 
 <style>
   section {
+    --lueur:
+      radial-gradient(ellipse 50% 16% at 100% 24%, rgb(240 166 64 / 0.15), transparent),
+      radial-gradient(ellipse 50% 16% at 0 48%, rgb(240 166 64 / 0.15), transparent),
+      radial-gradient(ellipse 50% 16% at 100% 72%, rgb(240 166 64 / 0.15), transparent);
     padding-top: clamp(112px, 15vw, 208px);
   }
   .intro {

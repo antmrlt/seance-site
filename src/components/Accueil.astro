@@ -15,7 +15,7 @@ const t = textes[langue]
 
 <Page langue={langue} page="accueil">
   <main id="contenu">
-    <section class="largeur haut">
+    <section class="largeur haut lueur">
       <h1><span>{t.haut.titre[0]}</span> <span>{t.haut.titre[1]}</span></h1>
       <p class="promesse">{t.description}</p>
       <div class="commande">
@@ -33,7 +33,7 @@ const t = textes[langue]
       <h2 class="invisible">{t.questions.titre}</h2>
       {t.questions.liste.map(([question, reponse]) => <div class="question"><h3>{question}</h3><p>{reponse}</p></div>)}
     </section>
-    <section id="installer" class="largeur">
+    <section id="installer" class="largeur lueur">
       <h2>{t.installer.titre}</h2>
       <Installer langue={langue} />
     </section>
@@ -42,6 +42,9 @@ const t = textes[langue]
 
 <style>
   .haut {
+    --lueur: radial-gradient(ellipse 62% 78% at 50% 0, rgb(240 166 64 / 0.24), rgb(240 166 64 / 0.09) 45%, transparent);
+    --lueur-haut: -80px;
+    --lueur-bas: -320px;
     padding-top: clamp(64px, 7.5vw, 104px);
     padding-bottom: clamp(64px, 7vw, 96px);
     text-align: center;
@@ -125,6 +128,7 @@ const t = textes[langue]
     color: var(--texte-courant);
   }
   #installer {
+    --lueur: radial-gradient(ellipse 65% 85% at 50% 100%, rgb(240 166 64 / 0.2), rgb(240 166 64 / 0.07) 45%, transparent);
     max-width: 816px;
     padding-top: clamp(88px, 10vw, 144px);
     padding-bottom: clamp(112px, 13vw, 176px);

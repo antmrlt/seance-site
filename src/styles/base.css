@@ -82,6 +82,15 @@ pre {
   margin: 0 auto;
   padding-inline: clamp(20px, 4vw, 48px);
 }
+/* Une lueur ambre derrière une section, sur toute la largeur de la fenêtre. */
+.lueur::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--lueur-haut, 0) calc(50% - 50vw) var(--lueur-bas, 0);
+  background: var(--lueur);
+  pointer-events: none;
+}
 .telephone {
   display: none;
 }
