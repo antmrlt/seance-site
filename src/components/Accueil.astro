@@ -141,6 +141,17 @@ const t = textes[langue]
     margin-bottom: clamp(36px, 4.4vw, 56px);
     text-align: center;
   }
+  /* Au doigt, la démo et les étapes se calent au centre. À la souris : src/scripts/defilement.ts. */
+  @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+    main :global(.demo),
+    main :global([data-etape]) {
+      scroll-snap-align: center;
+    }
+  }
   @media (max-width: 760px) {
     .commande {
       flex-direction: column;

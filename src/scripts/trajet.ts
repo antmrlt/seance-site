@@ -1,6 +1,6 @@
 // La ligne du trajet se remplit au rythme du défilement, et se vide en remontant.
 // Une étape s'allume quand la ligne qui y mène est pleine.
-const FRONT = 0.72 // hauteur du remplissage dans la fenêtre
+const FRONT = 0.62 // hauteur du remplissage dans la fenêtre
 const calme = matchMedia('(prefers-reduced-motion: reduce)')
 const etapes = [...document.querySelectorAll<HTMLElement>('[data-etape]')].map((etape) => ({
   etape,
