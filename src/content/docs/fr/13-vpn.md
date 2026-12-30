@@ -33,12 +33,12 @@ WIREGUARD_PRIVATE_KEY=...
 SERVER_COUNTRIES=Netherlands
 ```
 
-Vérifie la sortie. L'adresse affichée doit être différente de celle de ta box :
+Seuls les serveurs P2P de Proton sont utilisés. Vérifie la sortie. L'adresse affichée doit être différente de celle de ta box :
 
 ```sh
 docker compose exec qbittorrent curl -s https://api.ipify.org
 ```
 
-Si le VPN ne s'établit pas, qBittorrent ne démarre pas. Pour le retirer : `bash installation/installer.sh --sans-vpn`.
+Si le VPN ne s'établit pas, qBittorrent ne démarre pas. Après un redémarrage de la machine, qBittorrent attend aussi que le VPN soit prêt avant de se lancer. Pour le retirer : `bash installation/installer.sh --sans-vpn`.
 
 Séance ne règle pas la redirection de port de Proton. Les téléchargements marchent sans, mais moins de monde peut se connecter à toi.

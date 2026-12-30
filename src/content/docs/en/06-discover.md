@@ -3,7 +3,7 @@ title: "Discover"
 group: "Use Séance"
 ---
 
-This page gathers the titles people are talking about and everything your sources offer. It only shows what your sources really have. The first exploration takes a while: its progress shows at the top.
+This page gathers the titles people are talking about and everything your sources offer. It only shows what your sources really have. Séance explores your sources on its own, as soon as it starts and then every hour: when you open the page, everything is ready. The very first exploration takes about ten minutes; if you open the page meanwhile, its progress shows at the top.
 
 You can filter by type and genre, and set quality, language and file on the same line. With “French”, only titles available in French remain.
 

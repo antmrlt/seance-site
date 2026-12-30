@@ -3,7 +3,7 @@ title: "Découvrir"
 group: "Utiliser"
 ---
 
-Cette page réunit les titres dont on parle et tout ce que tes sources proposent. Elle ne montre que ce que tes sources ont vraiment. La première exploration prend du temps : son avancée s'affiche en haut.
+Cette page réunit les titres dont on parle et tout ce que tes sources proposent. Elle ne montre que ce que tes sources ont vraiment. Séance explore tes sources toute seule, dès son démarrage puis chaque heure : en ouvrant la page, tu trouves tout prêt. La toute première exploration prend une dizaine de minutes ; si tu ouvres la page pendant ce temps, son avancée s'affiche en haut.
 
 Tu peux filtrer par type et par genre, et régler sur la même ligne la qualité, la langue et le fichier. Avec « VF », seuls les titres disponibles en français restent.
 

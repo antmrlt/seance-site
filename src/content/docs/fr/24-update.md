@@ -16,4 +16,4 @@ git -C seance pull
 seance\installation\installer.cmd
 ```
 
-Tes réglages sont gardés. Les autres programmes se mettent à jour depuis la page [Services](#services).
+Tes réglages sont gardés. Les autres programmes, et le moteur Node.js de Séance sous Windows, se mettent à jour depuis la page [Services](#services).

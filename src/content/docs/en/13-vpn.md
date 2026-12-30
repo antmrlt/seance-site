@@ -33,12 +33,12 @@ WIREGUARD_PRIVATE_KEY=...
 SERVER_COUNTRIES=Netherlands
 ```
 
-Check the exit. The address printed must differ from your home one:
+Only Proton's P2P servers are used. Check the exit. The address printed must differ from your home one:
 
 ```sh
 docker compose exec qbittorrent curl -s https://api.ipify.org
 ```
 
-If the VPN can't connect, qBittorrent doesn't start. To remove it: `bash installation/installer.sh --sans-vpn`.
+If the VPN can't connect, qBittorrent doesn't start. After the machine restarts, qBittorrent also waits for the VPN to be ready before it starts. To remove it: `bash installation/installer.sh --sans-vpn`.
 
 Séance doesn't set up Proton's port forwarding. Downloads work without it, but fewer people can connect to you.

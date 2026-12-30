@@ -16,4 +16,4 @@ git -C seance pull
 seance\installation\installer.cmd
 ```
 
-Your settings are kept. The other programs update from the [Services](#services) page.
+Your settings are kept. The other programs, and Séance's Node.js engine on Windows, update from the [Services](#services) page.

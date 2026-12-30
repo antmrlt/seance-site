@@ -20,7 +20,9 @@ The installer doesn't need administrator rights. It does all of this:
 
 Windows asks for permission for qBittorrent, which installs to Program Files. Séance starts it hidden, with its icon near the clock.
 
-Films and series go to `C:\Media`. To use another folder:
+Films and series go to `C:\Media`. To put them elsewhere, open **Settings**, under **Downloads**, then “Folders”. You choose one folder for films and one for series, and Radarr and Sonarr move what is already there if you want.
+
+To move the downloads folder too, run the installer again with `-Media`. That folder then replaces the ones chosen in Séance:
 
 ```powershell
 seance\installation\installer.cmd -Media D:\Media

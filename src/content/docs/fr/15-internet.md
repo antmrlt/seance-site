@@ -9,7 +9,7 @@ Il te faut un serveur Linux avec Docker, un nom de domaine qui pointe vers lui e
 bash installation/installer.sh --domaine films.exemple.fr
 ```
 
-[Caddy](https://caddyserver.com) obtient le certificat HTTPS et le renouvelle. Le script s'arrête si un autre programme tient déjà les ports 80 ou 443. Ouvre ensuite `https://films.exemple.fr`, saisis le code d'installation et crée ton compte.
+[Caddy](https://caddyserver.com) obtient le certificat HTTPS et le renouvelle. Le script s'arrête si un autre programme tient déjà les ports 80 ou 443. Ouvre ensuite `https://films.exemple.fr`, saisis le code d'installation et crée ton compte administrateur. Les autres comptes, ajoutés dans la partie [Comptes](#account), entrent par la même adresse.
 
 À la main, mets ceci dans `.env`, puis lance `docker compose up -d` :
 

@@ -50,5 +50,4 @@ Compte deux à trois minutes par prise.
 
 - Rendre public le dépôt de Séance : la commande d'installation échoue tant qu'il est privé.
 - Vérifier les droits des affiches et des images de films pour la France (`outils/film/images`, `src/assets/charade.jpg`). Celles de Charade viennent de Wikimedia Commons, classées dans le domaine public aux États-Unis.
-- Ajouter le fichier de licence GPL-3.0 au dépôt de Séance : le site l'annonce.
 - Traduire le script d'installation et l'installeur Windows, en français seulement aujourd'hui.

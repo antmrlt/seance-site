@@ -20,7 +20,9 @@ L'installeur n'a pas besoin des droits d'administrateur. Il fait tout ceci :
 
 Windows demande une autorisation pour qBittorrent, qui s'installe dans Program Files. Séance le démarre caché, avec son icône près de l'horloge.
 
-Les films et les séries vont dans `C:\Media`. Pour un autre dossier :
+Les films et les séries vont dans `C:\Media`. Pour les ranger ailleurs, ouvre **Paramètres**, partie **Téléchargements**, puis « Dossiers ». Tu choisis un dossier pour les films et un pour les séries, et Radarr et Sonarr y déplacent ce qui est déjà là si tu le veux.
+
+Pour déplacer aussi le dossier des téléchargements, relance l'installeur avec `-Media`. Ce dossier remplace alors ceux choisis dans Séance :
 
 ```powershell
 seance\installation\installer.cmd -Media D:\Media

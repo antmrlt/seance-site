@@ -15,7 +15,7 @@ group: "Référence"
 Quand tu ajoutes un film :
 
 1. Radarr cherche une version dans les sources de Prowlarr et l'envoie à qBittorrent.
-2. Une fois téléchargé, le film est rangé dans un dossier « Titre (Année) ».
+2. Une fois téléchargé, le film est rangé dans un dossier « Titre (Année) ». Une série va dans « Titre (Année) », avec un dossier « Season 01 » par saison.
 3. SRT Merger trouve les sous-titres, les cale sur la voix et les met dans le fichier MKV.
 
 Si tu as changé toi-même un réglage dans un de ces programmes, Séance ne l'écrase pas.
