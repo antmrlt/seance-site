@@ -9,6 +9,12 @@ You can filter by type and genre, and set quality, language and file on the same
 
 “See all” opens a whole row. You can then sort by best known, top rated or most recent.
 
+### Your list
+
+If you have a watchlist on Letterboxd, Séance can take it over: its films then form the first row, “Your list”. Those your sources have come first; the others stay visible, greyed out, and you can still add them: Radarr will look for them. Films already in your library aren't there. Without a list, the row doesn't appear.
+
+The list is set in [Settings](#settings), under **Display**: each account has its own.
+
 ### Ratings
 
 The rating shown comes from viewers on AlloCiné, a French film site, or from TMDB if you prefer: choose in [Settings](#settings), under **Display**.

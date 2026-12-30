@@ -8,7 +8,7 @@ The button at the top right opens the settings. They come in eight parts:
 | Part | What you set there |
 |---|---|
 | Downloads | The version Séance picks, the top speed, folders, disk space |
-| Display | Séance's language, the rating shown first, file names |
+| Display | Séance's language, the rating shown first, your Letterboxd list, file names |
 | Languages and subtitles | [The subtitles to add and the tracks to keep](#languages) |
 | Network and devices | [The VPN](#vpn) and [access for other devices](#other-devices) |
 | How it works | Nothing: it shows which program does what, and whether it's running |
@@ -16,11 +16,20 @@ The button at the top right opens the settings. They come in eight parts:
 | Accounts | [The other accounts and their rights](#account) |
 | My account | [The password, passkeys and signed-in devices](#account) |
 
-An account that isn't the administrator only sees **Downloads**, **Display** and **My account**, and only sets what applies to its own device there: the version picked, Séance's language and the rating.
+An account that isn't the administrator only sees **Downloads**, **Display** and **My account**, and only sets what applies to its own device or to itself there: the version picked, Séance's language, the rating and its Letterboxd list.
 
 ### Séance's language
 
 The interface comes in French, English, Spanish and German. The choice applies to the device you're using.
+
+### Your Letterboxd list
+
+Two ways to give Séance your watchlist:
+
+- **Your Letterboxd username**, then “Follow”. The watchlist must be public. Séance then reads it again every 12 hours.
+- **A file**. On Letterboxd: Settings, Data, Export your data. Import the .zip file you get, or just the watchlist.csv file inside it. The list then stays as it is: import a new file to update it.
+
+A new list replaces the old one. Radarr then recognises each film from its title and year, a few at a time: for a long list, allow a few minutes. Séance shows how many films are recognised, how many are already in your library, and lists those Radarr didn't find. “Clear the list” removes it from Discover without touching your films.
 
 ### Folders
 
